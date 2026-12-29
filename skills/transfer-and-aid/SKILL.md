@@ -1,0 +1,38 @@
+---
+name: transfer-and-aid
+description: Check whether an international undergraduate can transfer to a university abroad and afford it, covering eligibility, credit limits, aid for international transfers, tests, letters, deadlines, and demonstrated interest. Use this whenever the user names a university and says "transfer", asks about need-blind or full-need aid, merit scholarships for transfers, the CSS Profile, SAT for transfers, or "could I get into X". Also use it when a video promises a big scholarship at a specific university.
+---
+
+# Transfer and Aid
+
+The question isn't "is this university generous?" It's "is it generous to **international transfers**?" Those are often different answers.
+
+## Check in this order
+
+1. **Aid for international transfers.** Look for the exact words. Famous scholarships are often only for students entering as first-years, and full-time university study usually makes someone a transfer even if they give up their credits.
+2. **Too advanced?** Many schools require two years there, or cap the semesters already done.
+3. **Need-blind or need-aware:** does asking for aid affect the decision?
+4. **What "full" covers,** and whether it lasts after year one.
+5. **Tests:** SAT/ACT, and which English tests they accept. Some refuse Duolingo.
+6. **Letters:** how many, and must the professor have taught them in class?
+7. **Two deadlines:** admission and aid. Some awards require being admitted **before** the award deadline.
+8. **Acceptance rate for transfers,** with the year and source. Say so if it isn't published.
+
+## Asking for letters
+Pick teachers who can tell a story about the person, ideally across several courses. Ask six to eight weeks early, in their language, with the deadline, what the letter is for, and a one-page summary. Make it easy to say no.
+
+## Family information
+Need-based aid often asks for both parents' finances. This can be hard or unsafe for some people. Mention it early and gently, and ask the school what it accepts when a parent won't take part.
+
+## Demonstrated interest
+Some universities consider it and some say they don't. Look for "level of applicant's interest" in section C7 of the school's Common Data Set. Those ratings are about first-year applicants.
+- If it counts: one info session, one good question, notes for the "why us" essay.
+- If it doesn't: spend that time on the application.
+- Many repeated emails help nowhere.
+
+## Output
+
+| University | Aid for me | Too advanced? | Needs | Deadline | Odds | Source |
+|---|---|---|---|---|---|---|
+
+Call these lottery tickets when they are. Compare the total yearly cost with the money line, and say plainly when a "scholarship" still costs too much.
