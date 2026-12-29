@@ -18,6 +18,14 @@ The question isn't "is this university generous?" It's "is it generous to **inte
 7. **Two deadlines:** admission and aid. Some awards require being admitted **before** the award deadline.
 8. **Acceptance rate for transfers,** with the year and source. Say so if it isn't published.
 
+## Double-check every no
+A "no" only counts after a second, deeper look:
+- Read the school's own transfer page **and** its aid page. They often disagree, and the transfer page is usually the specific one.
+- "Very limited" or "rare" is not zero. Say what it costs to try: fee, forms, letters, hours.
+- An average award across all students says nothing about what this person would pay.
+- Check a yes just as hard: some schools are need-blind but closed to juniors, or closed in that major.
+- If it's still a no, write the exact reason, so nobody checks it a third time.
+
 ## Asking for letters
 Pick teachers who can tell a story about the person, ideally across several courses. Ask six to eight weeks early, in their language, with the deadline, what the letter is for, and a one-page summary. Make it easy to say no.
 

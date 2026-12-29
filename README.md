@@ -19,6 +19,8 @@ Moving abroad is a hundred small questions: can I even apply, what does it reall
 | [`real-cost`](skills/real-cost/SKILL.md) | The whole bill, per year and in your currency, after the scholarship. |
 | [`worth-it`](skills/worth-it/SKILL.md) | A quick gate and a score from 1 to 5, so you apply to the best shots. |
 | [`email-wave`](skills/email-wave/SKILL.md) | Short, honest emails to offices, professors and startups. You approve each one. It tracks replies and follow-ups. |
+| [`email-iterator`](skills/email-iterator/SKILL.md) | Compares which email styles get real answers from each kind of reader, and picks one thing to change next. |
+| [`shot-map`](skills/shot-map/SKILL.md) | Keeps every email and application you sent on a map, with its status and next follow-up. Comes with a small desktop app. |
 | [`remote-job-scout`](skills/remote-job-scout/SKILL.md) | Searches Hacker News "Who is hiring?" for internships and remote jobs open to your country. Includes a small script. |
 | [`honest-resume`](skills/honest-resume/SKILL.md) | One page where you can defend every line, including the work you did with AI. |
 | [`hiring-panel`](skills/hiring-panel/SKILL.md) | Seven Claudes try to reject your resume, then rebuild it. By [Alex Chen](https://github.com/alexyc9381/hiring-panel-skill), included unmodified. |
@@ -35,7 +37,24 @@ for s in get-me-out-of-here/skills/*/; do ln -s "$PWD/${s%/}" ~/.claude/skills/"
 
 Then tell Claude: *"get me out of here"*.
 
-The job script needs Python 3 and nothing else.
+The job script needs Python 3 and nothing else. The map app needs Rust.
+
+## The map
+
+![The shot-map app with sample data: a world map with arcs from the home city to each place contacted, plus each one's status and follow-up date](app/assets/screenshot.png)
+
+Every email you send is a shot. The app draws an arc from home to each city and shows who answered, who didn't, and who to write to next.
+
+You need [Rust](https://rustup.rs). From this repo:
+
+```bash
+cd app
+cargo run --release
+```
+
+It opens with sample data. Tell Claude *"add this to the map"* and it starts your own file at `~/.get-me-out-of-here/shots.json`. The app reloads when the file changes, and clicking a status saves it. To use another file, add `-- --data <path>`.
+
+That file is personal, so keep it out of public repos.
 
 ## Rules built in
 

@@ -38,7 +38,7 @@ It costs seven agents, so use one panel per batch, not one per email.
 
 ## Sending
 1. Create drafts, show them, get the yes, send.
-2. Log it: date, place, address, status, next follow-up.
+2. Log it: date, place, address, status, next follow-up. If they keep a map, add it there too with `shot-map`, only once it's really sent.
 3. For big lists: three to five a day, with the first two lines written for that person.
 
 ## Reading replies
@@ -52,4 +52,6 @@ It costs seven agents, so use one panel per batch, not one per email.
 
 Follow up once after one to two weeks, adding something new. If the first email had a mistake, correct it in the next one.
 
-**Every 15 emails, review:** no replies means change the message. Replies but no interviews means change the resume. Interviews but no offers means practice.
+When you log an email, tag its niche and style for `email-iterator`.
+
+**Every 15 emails, review with `email-iterator`:** no replies means change the message. Replies but no interviews means change the resume. Interviews but no offers means practice.

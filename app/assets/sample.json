@@ -1,0 +1,154 @@
+{
+  "home": {
+    "city": "Lisbon",
+    "lat": 38.72,
+    "lon": -9.14
+  },
+  "goal": "US",
+  "steps_done": [
+    "us-study-f1-1",
+    "us-study-f1-2",
+    "us-study-f1-3"
+  ],
+  "projects": [
+    {
+      "name": "Bus Buddy",
+      "about": "Sample project: tells you when to leave for the bus",
+      "link": "https://example.com/bus-buddy"
+    },
+    {
+      "name": "Tiny Chess",
+      "about": "Sample project: a chess engine in 500 lines"
+    }
+  ],
+  "shots": [
+    {
+      "place": "Example University",
+      "what": "Transfer question",
+      "city": "Toronto",
+      "lat": 43.65,
+      "lon": -79.38,
+      "to": "admissions@example.edu",
+      "sent": "2026-01-05",
+      "status": "auto",
+      "follow_up": "2026-01-19",
+      "note": "Sample data. Closed until Monday"
+    },
+    {
+      "place": "Example Robotics",
+      "what": "Summer internship",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lon": 13.4,
+      "to": "jobs@example.com",
+      "sent": "2026-01-06",
+      "status": "replied",
+      "note": "Sample data. They want a call",
+      "projects": [
+        "Tiny Chess"
+      ]
+    },
+    {
+      "place": "Example Games",
+      "what": "Junior developer",
+      "city": "Montreal",
+      "lat": 45.5,
+      "lon": -73.57,
+      "to": "hello@example.com",
+      "sent": "2026-01-07",
+      "status": "sent",
+      "follow_up": "2026-01-20",
+      "projects": [
+        "Bus Buddy",
+        "Tiny Chess"
+      ]
+    },
+    {
+      "place": "Example Lab",
+      "what": "Summer research",
+      "city": "Zurich",
+      "lat": 47.38,
+      "lon": 8.54,
+      "to": "lab@example.org",
+      "sent": "2026-01-08",
+      "status": "todo",
+      "note": "Sample data. They want the question in their portal"
+    },
+    {
+      "place": "Example Startup",
+      "what": "Remote student job",
+      "city": "Remote",
+      "to": "team@example.com",
+      "sent": "2026-01-09",
+      "status": "sent",
+      "follow_up": "2026-01-23",
+      "projects": [
+        "Bus Buddy"
+      ]
+    }
+  ],
+  "finds": [
+    {
+      "id": "sample-sky-robots",
+      "title": "Junior robot gardener",
+      "place": "Example Sky Farm",
+      "kind": "job",
+      "country": "US",
+      "city": "Boston",
+      "lat": 42.36,
+      "lon": -71.06,
+      "url": "https://example.com/robot-gardener",
+      "deadline": "2026-02-15",
+      "pay": "Made up: 100 moon coins a day",
+      "visa": "Made up: says it helps with visas",
+      "fit": 4,
+      "checked": "2026-01-09",
+      "status": "saved",
+      "note": "Sample data. Not a real job"
+    },
+    {
+      "id": "sample-cloud-internship",
+      "title": "Cloud painting internship",
+      "place": "Example Weather Studio",
+      "kind": "internship",
+      "country": "US",
+      "city": "Chicago",
+      "lat": 41.88,
+      "lon": -87.63,
+      "url": "https://example.com/cloud-painting",
+      "deadline": "2026-01-30",
+      "pay": "Made up: paid in sunsets",
+      "visa": "Made up: not mentioned",
+      "fit": 5,
+      "checked": "2026-01-09",
+      "status": "new",
+      "note": "Sample data. Not a real internship"
+    },
+    {
+      "id": "sample-dream-scholarship",
+      "title": "The Big Dreamer Scholarship",
+      "place": "Example Foundation",
+      "kind": "scholarship",
+      "country": "any",
+      "url": "https://example.org/big-dreamer",
+      "deadline": "2026-03-01",
+      "pay": "Made up: covers the rocket and lunch",
+      "fit": 3,
+      "checked": "2026-01-08",
+      "status": "new",
+      "note": "Sample data. Not a real scholarship"
+    },
+    {
+      "id": "sample-moon-school",
+      "title": "Moon School summer program",
+      "place": "Example Moon School",
+      "kind": "program",
+      "country": "any",
+      "url": "https://example.org/moon-school",
+      "fit": 2,
+      "checked": "2026-01-08",
+      "status": "skipped",
+      "note": "Sample data. Not a real program"
+    }
+  ]
+}

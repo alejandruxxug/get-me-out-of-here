@@ -1,0 +1,1014 @@
+{
+  "checked": "2026-12-28",
+  "countries": [
+    {
+      "code": "US",
+      "name": "United States",
+      "summary": "Many ways in, and rules that keep moving. In 2026 courts blocked several new limits on students, while new fees for work after graduation are proposed but not in force. Check each official page again before you pay or book anything.",
+      "routes": [
+        {
+          "id": "us-study-f1",
+          "name": "Study for a degree (F-1 visa)",
+          "for": "You want a full bachelor's, master's or PhD, and a school, scholarship, sponsor or your savings can cover the cost.",
+          "leads_to": "Work on campus while you study, then up to 12 months of work in your field after graduating (OPT). It does not lead to a green card (permanent residence) by itself.",
+          "watch_out": "Working without permission can end your student status right away. Ask your school's international office (the DSO) before any job, even a small one.",
+          "steps": [
+            {
+              "id": "us-study-f1-1",
+              "title": "Pick a certified school",
+              "plain": "Only schools approved by the SEVP program can bring in F-1 students. Look yours up in the official school search before you pay anyone.",
+              "documents": [],
+              "when": "Before you apply",
+              "source": "https://studyinthestates.dhs.gov/school-search"
+            },
+            {
+              "id": "us-study-f1-2",
+              "title": "Find the money first",
+              "plain": "International students can't get US government aid, but some schools give their own scholarships. Ask the financial aid office what it offers to international students. The school must see proof of money before it gives you your papers.",
+              "documents": [
+                "Bank statements",
+                "Scholarship or financial aid letters",
+                "Sponsor or employer letters"
+              ],
+              "when": "Before the school issues your I-20",
+              "source": "https://studyinthestates.dhs.gov/students/prepare/financial-ability"
+            },
+            {
+              "id": "us-study-f1-3",
+              "title": "Get your Form I-20",
+              "plain": "This is the school's official paper saying you're admitted as a student. Check your name and dates, then sign it.",
+              "documents": [
+                "Admission letter",
+                "Passport",
+                "Form I-20"
+              ],
+              "when": "After you're accepted",
+              "source": "https://studyinthestates.dhs.gov/students/prepare/students-and-the-form-i-20"
+            },
+            {
+              "id": "us-study-f1-4",
+              "title": "Pay the SEVIS fee",
+              "plain": "SEVIS is the government's student record system. Pay only through the official site and keep the receipt.",
+              "documents": [
+                "Form I-20",
+                "Payment receipt"
+              ],
+              "cost": "US$350",
+              "when": "After the I-20, before you enter the US",
+              "source": "https://www.ice.gov/sevis/i901"
+            },
+            {
+              "id": "us-study-f1-5",
+              "title": "Check rules for your nationality",
+              "plain": "A government order limits visas for people from some countries, student visas included. Read it and check your local US embassy's page before you pay the visa fee.",
+              "documents": [
+                "Passport"
+              ],
+              "when": "Before you pay for the visa",
+              "source": "https://www.federalregister.gov/documents/2025/12/19/2025-23570/restricting-and-limiting-the-entry-of-foreign-nationals-to-protect-the-security-of-the-united-states"
+            },
+            {
+              "id": "us-study-f1-6",
+              "title": "Apply for the visa",
+              "plain": "Apply at a US embassy or consulate and bring your original I-20. Answer honestly about your studies, your money and your plans. Ask the embassy whether other fees apply.",
+              "documents": [
+                "Passport",
+                "Original Form I-20",
+                "SEVIS receipt",
+                "Proof of money"
+              ],
+              "cost": "US$185 application fee",
+              "when": "Up to 365 days before your start date",
+              "source": "https://www.ecfr.gov/current/title-22/chapter-I/subchapter-C/part-22/section-22.1"
+            },
+            {
+              "id": "us-study-f1-7",
+              "title": "Arrive and keep your status",
+              "plain": "You can enter up to 30 days before your start date. Study full time, and ask your DSO before you drop a class. When you finish, you have 60 days to leave, change schools or change status.",
+              "documents": [
+                "Passport and visa",
+                "Signed Form I-20"
+              ],
+              "when": "From 30 days before classes",
+              "source": "https://studyinthestates.dhs.gov/students/study/maintaining-status"
+            },
+            {
+              "id": "us-study-f1-8",
+              "title": "Know your last day",
+              "plain": "A 2026 rule would have given students a fixed end date to their stay. A court cancelled it on November 16, 2026, so the older rules apply for now. Ask your DSO if that has changed.",
+              "documents": [
+                "Form I-20",
+                "I-94 record"
+              ],
+              "when": "Before your program ends",
+              "source": "https://www.ice.gov/sevis/whats-new"
+            }
+          ]
+        },
+        {
+          "id": "us-intern-j1",
+          "name": "Internship while you study at home (J-1 intern)",
+          "for": "You study full time at a university outside the US, or graduated from one less than 12 months ago, and want an internship in your field.",
+          "leads_to": "Up to 12 months of training. You may do another internship later if you still qualify. It's not a normal work visa, and it doesn't give you OPT.",
+          "watch_out": "Some people must go home for two years before they can get certain US visas or a green card. Find out if that covers you before you accept.",
+          "steps": [
+            {
+              "id": "us-intern-j1-1",
+              "title": "Check you fit",
+              "plain": "You must be a full-time student at a university outside the US, or a graduate from the last 12 months. The work must match your field and can't be ordinary or unskilled work.",
+              "documents": [
+                "Proof of enrolment or diploma",
+                "Proof of English level"
+              ],
+              "when": "Before you apply for internships",
+              "source": "https://www.ecfr.gov/current/title-22/chapter-I/subchapter-G/part-62/subpart-B/section-62.22"
+            },
+            {
+              "id": "us-intern-j1-2",
+              "title": "Find a company and a sponsor",
+              "plain": "The company offers the internship. The sponsor is a separate organization approved by the State Department, and it issues your visa papers. The company alone can't do that.",
+              "documents": [
+                "CV",
+                "Internship offer"
+              ],
+              "cost": "Sponsors charge their own fees: ask for the full price in writing",
+              "when": "Before you set a start date",
+              "source": "https://studyinthestates.dhs.gov/students/get-started/exchange-visitors"
+            },
+            {
+              "id": "us-intern-j1-3",
+              "title": "Agree on the training plan",
+              "plain": "You, the company and the sponsor all sign Form DS-7002. It says what you'll learn, your tasks and who guides you. It must be full time, at least 32 hours a week.",
+              "documents": [
+                "Form DS-7002"
+              ],
+              "when": "Before the sponsor issues your DS-2019",
+              "source": "https://www.ecfr.gov/current/title-22/chapter-I/subchapter-G/part-62/subpart-B/section-62.22"
+            },
+            {
+              "id": "us-intern-j1-4",
+              "title": "Get the DS-2019 and insurance",
+              "plain": "The DS-2019 is the paper that lets you ask for the visa. You need health insurance for the whole stay, covering at least US$100,000 per accident or illness.",
+              "documents": [
+                "Form DS-2019",
+                "Insurance proof",
+                "Proof of money for your stay"
+              ],
+              "when": "After the training plan is signed",
+              "source": "https://www.ecfr.gov/current/title-22/chapter-I/subchapter-G/part-62/subpart-A/section-62.14"
+            },
+            {
+              "id": "us-intern-j1-5",
+              "title": "Check the two-year home rule",
+              "plain": "It can apply if a government pays for your program, or if your country and field are on the official Skills List. The list was cut back in December 2024, so check the current one.",
+              "documents": [
+                "Form DS-2019"
+              ],
+              "when": "Before you accept",
+              "source": "https://www.federalregister.gov/documents/2024/12/09/2024-28718/public-notice-of-revised-exchange-visitor-skills-list"
+            },
+            {
+              "id": "us-intern-j1-6",
+              "title": "Pay the SEVIS fee",
+              "plain": "Pay on the official site with the details on your DS-2019. Ask your sponsor whether its price already includes this fee.",
+              "documents": [
+                "Form DS-2019",
+                "Payment receipt"
+              ],
+              "cost": "US$220",
+              "when": "Before your visa interview",
+              "source": "https://www.ice.gov/sevis/i901"
+            },
+            {
+              "id": "us-intern-j1-7",
+              "title": "Get the visa and travel",
+              "plain": "Apply at a US embassy or consulate as early as you can. You can enter up to 30 days before the program starts, and you may only do the work your program allows.",
+              "documents": [
+                "Passport",
+                "Form DS-2019",
+                "Form DS-7002",
+                "SEVIS receipt"
+              ],
+              "cost": "US$185 visa fee is on the official fee list (22 CFR 22.1)",
+              "when": "As early as possible",
+              "source": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/exchange-visitors"
+            }
+          ]
+        },
+        {
+          "id": "us-work-opt",
+          "name": "Work after you graduate (OPT and STEM OPT)",
+          "for": "You study in the US on an F-1 visa and want to work in your field.",
+          "leads_to": "Up to 12 months of work, plus 24 more with an eligible science, technology, engineering or math degree. It's temporary: staying longer needs another status, such as H-1B.",
+          "watch_out": "In October 2026 the government proposed fees of US$70,000 for a first OPT and US$30,000 for later ones. This is a proposal, not a rule in force. Check its status before you build a plan or take a loan around OPT.",
+          "steps": [
+            {
+              "id": "us-work-opt-1",
+              "title": "Ask about CPT during your degree",
+              "plain": "CPT is work that's part of your study program, such as an internship for credit. Your DSO must approve it first. A full year or more of full-time CPT means no OPT after graduation.",
+              "documents": [
+                "New Form I-20 with CPT approval"
+              ],
+              "when": "Usually after one full academic year",
+              "source": "https://studyinthestates.dhs.gov/students/work/training-opportunities-in-the-united-states"
+            },
+            {
+              "id": "us-work-opt-2",
+              "title": "Check today's CPT rules",
+              "plain": "In August 2026 the government told schools to limit CPT. A court put that on hold in November 2026. Ask your DSO what your school allows now.",
+              "documents": [],
+              "when": "Before you accept an internship",
+              "source": "https://www.ice.gov/sevis/whats-new"
+            },
+            {
+              "id": "us-work-opt-3",
+              "title": "Ask your DSO for OPT",
+              "plain": "The job must relate directly to your major. Your DSO recommends you in the system and gives you a new I-20.",
+              "documents": [
+                "Form I-20 with OPT recommendation"
+              ],
+              "when": "Before you send Form I-765",
+              "source": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students"
+            },
+            {
+              "id": "us-work-opt-4",
+              "title": "Send Form I-765",
+              "plain": "This is how you ask for a work card (EAD). Send it within 30 days of your DSO's recommendation. Don't start work until you're approved and have the card.",
+              "documents": [
+                "Form I-765",
+                "Form I-20",
+                "Documents listed in the form instructions"
+              ],
+              "cost": "Check the current fee on the USCIS fee schedule",
+              "when": "From 90 days before you finish to 60 days after",
+              "source": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students"
+            },
+            {
+              "id": "us-work-opt-5",
+              "title": "Count your days without a job",
+              "plain": "You may be unemployed for up to 90 days in total during your first OPT. With the STEM extension, the total is 150 days.",
+              "documents": [
+                "Dates and proof of each job"
+              ],
+              "when": "From the day your OPT starts",
+              "source": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-extension-for-stem-students-stem-opt"
+            },
+            {
+              "id": "us-work-opt-6",
+              "title": "Ask for the STEM extension",
+              "plain": "You need a degree on the STEM list and an employer that uses E-Verify, a government system. You and the employer also write a training plan.",
+              "documents": [
+                "Form I-983 training plan",
+                "Form I-765",
+                "Form I-20",
+                "Copy of your degree"
+              ],
+              "cost": "Check the current fee on the USCIS fee schedule",
+              "when": "Up to 90 days before your OPT ends",
+              "source": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-extension-for-stem-students-stem-opt"
+            },
+            {
+              "id": "us-work-opt-7",
+              "title": "Follow the fee proposal",
+              "plain": "Comments closed on November 9, 2026. The new fees apply only if a final rule is published and takes effect.",
+              "documents": [],
+              "cost": "Proposed only: US$70,000 first OPT, US$30,000 later OPT",
+              "when": "Check before each application",
+              "source": "https://www.federalregister.gov/documents/2026/10/08/2026-20660/optional-practical-training-fees"
+            }
+          ]
+        },
+        {
+          "id": "us-work-h1b",
+          "name": "Skilled job (H-1B visa)",
+          "for": "You have a bachelor's degree or equal, and a US employer who wants to sponsor you in a job that needs that degree.",
+          "leads_to": "A skilled job with that employer. It's a temporary work status, not a green card.",
+          "watch_out": "There's a yearly limit and a selection, and lower-paid jobs now have worse odds. Keep a second plan ready.",
+          "steps": [
+            {
+              "id": "us-work-h1b-1",
+              "title": "Check the job and your degree",
+              "plain": "The job must normally need a bachelor's degree in a directly related field. A foreign degree can count if it's equal to a US one.",
+              "documents": [
+                "Degree and transcripts",
+                "Degree evaluation if it's from outside the US"
+              ],
+              "when": "Before you count on this route",
+              "source": "https://www.uscis.gov/working-in-the-united-states/h-1b-specialty-occupations"
+            },
+            {
+              "id": "us-work-h1b-2",
+              "title": "Ask if the employer is cap-exempt",
+              "plain": "Most companies share 65,000 places a year, plus 20,000 for people with a US master's or higher. Universities, linked nonprofits and research organizations are outside that limit.",
+              "documents": [],
+              "when": "In your first talks with the employer",
+              "source": "https://www.uscis.gov/working-in-the-united-states/h-1b-specialty-occupations"
+            },
+            {
+              "id": "us-work-h1b-3",
+              "title": "The employer registers you",
+              "plain": "You can't register yourself. For the 2027 cap the window was March 4 to 19, 2026, and those places are already full. Check the dates for the next one.",
+              "documents": [
+                "Valid passport"
+              ],
+              "cost": "US$215 per person (2027 cap)",
+              "when": "Around March each year: check the dates",
+              "source": "https://www.uscis.gov/working-in-the-united-states/temporary-workers/h-1b-specialty-occupations/h-1b-electronic-registration-process"
+            },
+            {
+              "id": "us-work-h1b-4",
+              "title": "Understand the selection",
+              "plain": "It's no longer an even draw. If there are too many people, higher wage levels for that job and area get better odds.",
+              "documents": [
+                "Job offer with salary and location"
+              ],
+              "when": "Before registration",
+              "source": "https://www.uscis.gov/working-in-the-united-states/temporary-workers/h-1b-specialty-occupations/h-1b-electronic-registration-process"
+            },
+            {
+              "id": "us-work-h1b-5",
+              "title": "The employer files the petition",
+              "plain": "If you're selected, the employer files a wage document (LCA) and Form I-129. Filing for the 2027 cap opened on April 1, 2026.",
+              "documents": [
+                "Certified LCA",
+                "Form I-129",
+                "Proof of your degree"
+              ],
+              "cost": "Check the current USCIS fees",
+              "when": "After selection",
+              "source": "https://www.uscis.gov/working-in-the-united-states/h-1b-specialty-occupations"
+            },
+            {
+              "id": "us-work-h1b-6",
+              "title": "Check the big-fee news",
+              "plain": "A US$100,000 payment for some petitions was blocked in court, so it isn't being collected now. The government says it will collect it if the court order is lifted.",
+              "documents": [],
+              "cost": "US$100,000: blocked as of this check",
+              "when": "Before the employer files",
+              "source": "https://www.uscis.gov/working-in-the-united-states/h-1b-specialty-occupations"
+            },
+            {
+              "id": "us-work-h1b-7",
+              "title": "Know the new wage rules",
+              "plain": "New official wage levels start on February 9, 2027. This rule is final. Ask the employer how it changes the salary they must offer you.",
+              "documents": [
+                "Job offer with salary"
+              ],
+              "when": "Before you accept an offer",
+              "source": "https://www.federalregister.gov/documents/2026/12/11/2026-25225/improving-wage-protections-for-the-temporary-and-permanent-employment-of-certain-foreign-nationals"
+            },
+            {
+              "id": "us-work-h1b-8",
+              "title": "Follow the other fee proposal",
+              "plain": "The government also proposed a US$103,265 fee for petitions under the yearly limit. It's only a proposal: it applies only if a final rule takes effect.",
+              "documents": [],
+              "cost": "Proposed only: US$103,265",
+              "when": "Before you accept an offer",
+              "source": "https://www.federalregister.gov/documents/2026/08/25/2026-17324/fee-for-certain-h-1b-petitions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CA",
+      "name": "Canada",
+      "summary": "A clear path from study to work, but with a yearly limit on many study permits. Master's and PhD students at public schools don't need the province letter. Quebec has some rules of its own.",
+      "routes": [
+        {
+          "id": "ca-study-degree",
+          "name": "Study for a degree (study permit)",
+          "for": "You have, or want, an offer from an approved Canadian school and can prove you have the money.",
+          "leads_to": "Part-time work while you study and, with the right program, a work permit after you graduate. A study permit doesn't promise permanent residence.",
+          "watch_out": "Not every program lets you work afterwards. Check that before you pay, even if the school is approved.",
+          "steps": [
+            {
+              "id": "ca-study-degree-1",
+              "title": "Choose an approved school",
+              "plain": "The school must be a designated learning institution (DLI). Check too if your exact program allows a work permit after graduation.",
+              "documents": [],
+              "when": "Before you pay a deposit",
+              "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/eligibility.html"
+            },
+            {
+              "id": "ca-study-degree-2",
+              "title": "Get your acceptance letter",
+              "plain": "Every study permit application needs one. Write a short, honest letter too, saying why you want to study in Canada.",
+              "documents": [
+                "Letter of acceptance",
+                "Letter of explanation (recommended)",
+                "Passport"
+              ],
+              "when": "After you're accepted",
+              "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html"
+            },
+            {
+              "id": "ca-study-degree-3",
+              "title": "Check if you need a province letter",
+              "plain": "Many students need a letter from the province (PAL or TAL). Master's and PhD students at public schools don't. Neither do exchange students who pay no tuition to the Canadian school.",
+              "documents": [
+                "PAL or TAL, if you need one"
+              ],
+              "when": "The letter must be from the current cap year",
+              "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/provincial-attestation-letter.html"
+            },
+            {
+              "id": "ca-study-degree-4",
+              "title": "Know the yearly limit",
+              "plain": "In 2027 Canada will take up to 309,670 applications from students who need that letter. Each province has a share, so apply early.",
+              "documents": [],
+              "when": "Limit for 2027",
+              "source": "https://www.canada.ca/en/immigration-refugees-citizenship/news/notices/2027-provincial-territorial-allocations-international-student-cap.html"
+            },
+            {
+              "id": "ca-study-degree-5",
+              "title": "Prove your money",
+              "plain": "Outside Quebec, one person needs CA$23,448 for living costs, plus tuition and travel. Scholarships count as proof. Quebec sets its own amount.",
+              "documents": [
+                "Bank statements",
+                "Scholarship letter",
+                "Tuition receipt or loan papers"
+              ],
+              "cost": "CA$23,448 to show, plus tuition and travel",
+              "when": "For applications from September 1, 2026",
+              "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html"
+            },
+            {
+              "id": "ca-study-degree-6",
+              "title": "Apply before you travel",
+              "plain": "Apply online from outside Canada. Processing time depends on your country, so check it early.",
+              "documents": [
+                "Acceptance letter",
+                "PAL or TAL, or Quebec's CAQ",
+                "Proof of money",
+                "Passport and photos"
+              ],
+              "cost": "CA$150, plus CA$85 for fingerprints and photo if asked",
+              "when": "Before you travel",
+              "source": "https://ircc.canada.ca/english/information/fees/fees.asp"
+            },
+            {
+              "id": "ca-study-degree-7",
+              "title": "Follow the work limits",
+              "plain": "If your permit allows it, you can work off campus up to 24 hours a week during classes, and with no limit in scheduled breaks. You can't work before your program starts.",
+              "documents": [
+                "Study permit with work conditions",
+                "Social insurance number (SIN)"
+              ],
+              "when": "After your program starts",
+              "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/work-off-campus.html"
+            },
+            {
+              "id": "ca-study-degree-8",
+              "title": "Do a co-op or internship",
+              "plain": "Since April 1, 2026, college and university students no longer need a separate co-op work permit. Your school must confirm that the placement is required, and it can be at most half of your program.",
+              "documents": [
+                "School letter",
+                "Study permit with work conditions"
+              ],
+              "when": "During your program",
+              "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/intern.html"
+            }
+          ]
+        },
+        {
+          "id": "ca-intern-from-abroad",
+          "name": "Intern or do research while enrolled at home",
+          "for": "You study outside Canada and want a placement there without joining a Canadian degree.",
+          "leads_to": "A limited stay with one employer or lab. It isn't a study permit and doesn't give you a work permit after graduation.",
+          "watch_out": "The co-op category depends on your citizenship. If your country isn't on the list, a job offer alone won't open it.",
+          "steps": [
+            {
+              "id": "ca-intern-from-abroad-1",
+              "title": "Check your citizenship",
+              "plain": "International Experience Canada (IEC) is for countries that have a youth agreement with Canada. Look up yours, and the rules for it, before you search for placements.",
+              "documents": [
+                "Passport"
+              ],
+              "when": "First",
+              "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec/eligibility.html"
+            },
+            {
+              "id": "ca-intern-from-abroad-2",
+              "title": "Choose the right IEC category",
+              "plain": "International Co-op is for students at a school outside Canada whose degree requires an internship. The placement must match your field. Young Professionals is for a paid job that helps your career.",
+              "documents": [
+                "Proof of enrolment",
+                "Signed offer or contract"
+              ],
+              "when": "Before you sign an offer",
+              "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec/about.html"
+            },
+            {
+              "id": "ca-intern-from-abroad-3",
+              "title": "Join the pool",
+              "plain": "Create a profile and wait for an invitation. You can't apply without one. The 2027 season is open.",
+              "documents": [
+                "Passport",
+                "IEC profile"
+              ],
+              "cost": "CA$187.75 IEC fee, others may apply",
+              "when": "Early: rounds depend on your country",
+              "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec.html"
+            },
+            {
+              "id": "ca-intern-from-abroad-4",
+              "title": "Get the employer's number and apply",
+              "plain": "Your employer sends the offer to the government and pays its own CA$230 fee. Then you have exactly 20 days, from when you accept the invitation, to send your application.",
+              "documents": [
+                "Employment number starting with A",
+                "Work permit application"
+              ],
+              "cost": "The employer pays CA$230",
+              "when": "20 days after you accept",
+              "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec/apply-work-permit.html"
+            },
+            {
+              "id": "ca-intern-from-abroad-5",
+              "title": "Not on the list? Look at research stays",
+              "plain": "A researcher with a job offer from a public university or its research institute may work up to 120 days in a row without a work permit. Ask the lab to confirm in writing that this fits a student.",
+              "documents": [
+                "Letter or offer from the institution",
+                "Passport",
+                "Visa or eTA if you need one"
+              ],
+              "when": "Once every 12 months",
+              "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/graduate-student/work-after-graduation.html"
+            },
+            {
+              "id": "ca-intern-from-abroad-6",
+              "title": "Or go as a visiting student",
+              "plain": "A program of 6 months or less doesn't need a study permit. But you can't work while you study without one. You may still need a visitor visa or an eTA to enter.",
+              "documents": [
+                "Letter from the host school",
+                "Passport"
+              ],
+              "when": "Programs of 6 months or less",
+              "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/eligibility/study-without-permit.html"
+            }
+          ]
+        },
+        {
+          "id": "ca-work-pgwp",
+          "name": "Work after you graduate (PGWP)",
+          "for": "You finished an eligible program at a Canadian school.",
+          "leads_to": "An open work permit, so you can work for almost any employer. Skilled work can then count towards permanent residence, which you apply for separately.",
+          "watch_out": "You get only one in your life. If you use it after a short program, you can't get another after a longer one.",
+          "steps": [
+            {
+              "id": "ca-work-pgwp-1",
+              "title": "Check your program",
+              "plain": "It must be at least 8 months long, and you must study full time in each term, except your last. Studying online from outside Canada can shorten the permit or block it.",
+              "documents": [
+                "Transcripts"
+              ],
+              "when": "Before you enrol, and again before you finish",
+              "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/eligibility.html"
+            },
+            {
+              "id": "ca-work-pgwp-2",
+              "title": "Check the field rule",
+              "plain": "Bachelor's, master's and PhD graduates can come from any field. Many other programs must be on an official list, and no fields were added or removed in 2026.",
+              "documents": [
+                "Your program's CIP code (its official field number)"
+              ],
+              "when": "Before you choose a college program",
+              "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/eligibility/field-of-study.html"
+            },
+            {
+              "id": "ca-work-pgwp-3",
+              "title": "Take a language test",
+              "plain": "University graduates need level 7 (CLB or NCLC) in reading, writing, listening and speaking. College graduates need level 5.",
+              "documents": [
+                "Approved test result"
+              ],
+              "cost": "Check the price with the test provider",
+              "when": "Before you apply",
+              "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/eligibility.html"
+            },
+            {
+              "id": "ca-work-pgwp-4",
+              "title": "Know how long you get",
+              "plain": "A master's of at least 8 months can give you 3 years. So can any program of 2 years or more. For shorter ones, the permit is about as long as the program.",
+              "documents": [
+                "Passport valid for the whole period"
+              ],
+              "when": "Renew your passport early if you can",
+              "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/about.html"
+            },
+            {
+              "id": "ca-work-pgwp-5",
+              "title": "Apply on time",
+              "plain": "Apply within 180 days of the school confirming that you finished. If your study permit is still valid when you apply, you may be able to work while you wait. Check the conditions first.",
+              "documents": [
+                "Proof you finished",
+                "Language result",
+                "Passport"
+              ],
+              "cost": "CA$255, plus CA$85 for fingerprints and photo if asked",
+              "when": "Within 180 days",
+              "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/apply.html"
+            }
+          ]
+        },
+        {
+          "id": "ca-work-express-entry",
+          "name": "Skilled work to permanent residence (Express Entry)",
+          "for": "You have at least a year of skilled work, in Canada or abroad, and good English or French.",
+          "leads_to": "Permanent residence, without being tied to one employer. Meeting the minimum doesn't guarantee an invitation.",
+          "watch_out": "Jobs you did while studying full time, and co-op terms, don't count for the Canadian Experience Class.",
+          "steps": [
+            {
+              "id": "ca-work-express-entry-1",
+              "title": "See which program fits",
+              "plain": "With a year of skilled work in Canada, look at the Canadian Experience Class. If your experience is from abroad, look at the Federal Skilled Worker Program, which needs 67 points out of 100.",
+              "documents": [
+                "Work letters",
+                "Pay records"
+              ],
+              "when": "Before you pay for tests",
+              "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply/federal-skilled-workers.html"
+            },
+            {
+              "id": "ca-work-express-entry-2",
+              "title": "Count your Canadian work",
+              "plain": "You need 1,560 paid hours in skilled jobs within the last 3 years, with permission to work.",
+              "documents": [
+                "Work letters",
+                "Work permits"
+              ],
+              "when": "In the 3 years before you apply",
+              "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply/canadian-experience-class.html"
+            },
+            {
+              "id": "ca-work-express-entry-3",
+              "title": "Take a language test",
+              "plain": "TEER is Canada's scale of job skill. For the Canadian Experience Class, TEER 0 or 1 jobs need level 7 (CLB) in all four skills, and TEER 2 or 3 jobs need level 5.",
+              "documents": [
+                "IELTS General, CELPIP, PTE Core, TEF or TCF result"
+              ],
+              "cost": "Check the price with the test provider",
+              "when": "Results must be under 2 years old",
+              "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html"
+            },
+            {
+              "id": "ca-work-express-entry-4",
+              "title": "Learn the new points",
+              "plain": "Points changed on November 3, 2026. High-wage work now earns more, and you get points for either Canadian work or a job offer, not both. Old score guides may be wrong.",
+              "documents": [],
+              "when": "Before you estimate your score",
+              "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/changes.html"
+            },
+            {
+              "id": "ca-work-express-entry-5",
+              "title": "Create your profile",
+              "plain": "You enter a pool, and people with the most points are invited in rounds. Write only what you can prove.",
+              "documents": [
+                "Passport",
+                "Language result",
+                "Education assessment for foreign degrees"
+              ],
+              "when": "When your documents are ready",
+              "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry.html"
+            },
+            {
+              "id": "ca-work-express-entry-6",
+              "title": "Apply within 60 days",
+              "plain": "If you're invited, you have 60 days to send everything. Start collecting police certificates and work letters early.",
+              "documents": [
+                "Police certificates",
+                "Proof of money, if needed",
+                "Work letters"
+              ],
+              "cost": "CA$1,590 for one adult, including the CA$600 residence fee",
+              "when": "Within 60 days of the invitation",
+              "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/apply-permanent-residence.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "summary": "One-year master's degrees and a clear work period after graduating. That period gets shorter for people who apply from January 1, 2027, so plan with the new number.",
+      "routes": [
+        {
+          "id": "gb-study-student",
+          "name": "Study, then work after (Student and Graduate visas)",
+          "for": "You have an offer from a UK university that is a licensed sponsor, and money or a scholarship for fees and living costs.",
+          "leads_to": "After a UK degree, a Graduate visa lets you work in most jobs for 18 months if you apply from January 1, 2027, or 3 years after a PhD. You can't extend it.",
+          "watch_out": "Your money must sit in your account for 28 days in a row. If the balance drops below the amount for even one day, you may be refused.",
+          "steps": [
+            {
+              "id": "gb-study-student-1",
+              "title": "Get an offer and a CAS",
+              "plain": "The CAS is a reference number from your university that proves your place. You can't apply for the visa without it.",
+              "documents": [
+                "Unconditional offer",
+                "CAS number"
+              ],
+              "when": "Apply within 6 months of getting the CAS",
+              "source": "https://www.gov.uk/student-visa/course"
+            },
+            {
+              "id": "gb-study-student-2",
+              "title": "Prove your English",
+              "plain": "For a degree you need level B2, from an approved test or a check by your university. Some nationalities and degrees taught in English don't need the test.",
+              "documents": [
+                "English test result, or proof you don't need one"
+              ],
+              "cost": "Check the price with the test provider",
+              "when": "Before you apply",
+              "source": "https://www.gov.uk/student-visa/knowledge-of-english"
+            },
+            {
+              "id": "gb-study-student-3",
+              "title": "Prepare your money",
+              "plain": "Show your first year of fees, plus living costs for up to 9 months. People from some countries don't have to prove this, so check the list on the page.",
+              "documents": [
+                "Bank statements covering 28 days",
+                "Scholarship or loan letter"
+              ],
+              "cost": "£1,570 a month in London, £1,203 a month elsewhere",
+              "when": "The 28 days must end within 31 days of applying",
+              "source": "https://www.gov.uk/student-visa/money"
+            },
+            {
+              "id": "gb-study-student-4",
+              "title": "Apply for the Student visa",
+              "plain": "Apply online. You usually get a decision in 3 weeks from outside the UK. Some people also need a tuberculosis test or a security clearance called ATAS.",
+              "documents": [
+                "Passport",
+                "CAS",
+                "Proof of money and English"
+              ],
+              "cost": "£558",
+              "when": "From 6 months before your course starts",
+              "source": "https://www.gov.uk/student-visa"
+            },
+            {
+              "id": "gb-study-student-5",
+              "title": "Pay for healthcare",
+              "plain": "This yearly charge lets you use the public health service. You pay it with your visa application, for the full length of the visa.",
+              "documents": [
+                "Payment confirmation"
+              ],
+              "cost": "£776 a year for students",
+              "when": "When you apply",
+              "source": "https://www.gov.uk/healthcare-immigration-application/how-much-pay"
+            },
+            {
+              "id": "gb-study-student-6",
+              "title": "Work within your limit",
+              "plain": "Full-time degree students at most universities can work up to 20 hours a week in term time, and full time in holidays. You can't be self-employed. Check the limit on your own visa.",
+              "documents": [
+                "Your eVisa conditions"
+              ],
+              "when": "During your course",
+              "source": "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-student"
+            },
+            {
+              "id": "gb-study-student-7",
+              "title": "Apply for the Graduate visa",
+              "plain": "Apply from inside the UK, after your university reports that you finished and before your Student visa ends. You don't need a job offer.",
+              "documents": [
+                "Passport",
+                "CAS number"
+              ],
+              "cost": "£937, plus £1,035 a year for healthcare",
+              "when": "2 years only if you apply by December 31, 2026",
+              "source": "https://www.gov.uk/graduate-visa"
+            }
+          ]
+        },
+        {
+          "id": "gb-work-skilled",
+          "name": "Skilled job (Skilled Worker visa)",
+          "for": "You have a job offer from a UK employer approved by the government.",
+          "leads_to": "Up to 5 years at a time. The official page says you may be able to apply to settle after 5 years, but check for changes before you count on it.",
+          "watch_out": "Many junior salaries are below the minimum. Check the number before you accept an offer.",
+          "steps": [
+            {
+              "id": "gb-work-skilled-1",
+              "title": "Check the employer and the job",
+              "plain": "The employer must be approved, and your job must be on the eligible list. Ask for the 4-digit occupation code and look it up.",
+              "documents": [
+                "Written job offer",
+                "Occupation code"
+              ],
+              "when": "Before you accept",
+              "source": "https://www.gov.uk/skilled-worker-visa/your-job"
+            },
+            {
+              "id": "gb-work-skilled-2",
+              "title": "Check the normal salary",
+              "plain": "You usually need at least £41,700 a year, or the going rate for that job if it's higher.",
+              "documents": [
+                "Offer with yearly salary"
+              ],
+              "when": "Before you accept",
+              "source": "https://www.gov.uk/skilled-worker-visa/your-job"
+            },
+            {
+              "id": "gb-work-skilled-3",
+              "title": "See if the lower rate fits you",
+              "plain": "If you're under 26, or a recent UK graduate, you may need only £33,400 and 70% of the going rate. Time on this lower rate is limited to 4 years, and years on a Graduate visa count.",
+              "documents": [
+                "Proof of age, degree or current visa"
+              ],
+              "when": "Before you accept",
+              "source": "https://www.gov.uk/skilled-worker-visa/when-you-can-be-paid-less"
+            },
+            {
+              "id": "gb-work-skilled-4",
+              "title": "Prove your English",
+              "plain": "New applicants need level B2. A degree taught in English can count.",
+              "documents": [
+                "Test result or degree proof"
+              ],
+              "cost": "Check the price with the test provider",
+              "when": "Before you apply",
+              "source": "https://www.gov.uk/skilled-worker-visa/knowledge-of-english"
+            },
+            {
+              "id": "gb-work-skilled-5",
+              "title": "Get your certificate and apply",
+              "plain": "Your employer gives you a Certificate of Sponsorship, which is a reference number for your job. Then you apply online.",
+              "documents": [
+                "Certificate of Sponsorship number",
+                "Passport",
+                "Proof of English"
+              ],
+              "when": "Up to 3 months before your job starts",
+              "source": "https://www.gov.uk/skilled-worker-visa"
+            },
+            {
+              "id": "gb-work-skilled-6",
+              "title": "Budget for the fees",
+              "plain": "Fees depend on how long you stay. You also need £1,270 in savings, unless your employer covers your first month. Ask what the employer pays, and get it in writing.",
+              "documents": [
+                "Bank statements covering 28 days"
+              ],
+              "cost": "From outside the UK: £819 up to 3 years, £1,618 for longer, plus £1,035 a year for healthcare",
+              "when": "When you apply",
+              "source": "https://www.gov.uk/skilled-worker-visa/how-much-it-costs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "summary": "Good work rights for students, but high visa fees and stricter rules since October 2026. Most people must now apply for a student visa from outside Australia.",
+      "routes": [
+        {
+          "id": "au-study-500",
+          "name": "Study for a degree (Student visa, subclass 500)",
+          "for": "You're enrolled in a registered Australian course and can prove you have the money.",
+          "leads_to": "Part-time work while you study, and maybe a graduate work visa afterwards. It doesn't promise permanent residence.",
+          "watch_out": "Don't enter as a visitor planning to switch. Since October 2, 2026, most student visa applications must be made from outside Australia.",
+          "steps": [
+            {
+              "id": "au-study-500-1",
+              "title": "Look for funding first",
+              "plain": "Research master's and PhD students from any country can ask about the government's Research Training Program. You apply through the university. Many universities have their own scholarships too.",
+              "documents": [
+                "Transcripts",
+                "Research idea, for research degrees"
+              ],
+              "when": "Before you choose a course",
+              "source": "https://www.studyaustralia.gov.au/en/plan-your-studies/scholarships"
+            },
+            {
+              "id": "au-study-500-2",
+              "title": "Enrol and get your CoE",
+              "plain": "The Confirmation of Enrolment proves your place. It must still be valid on the day your visa is decided.",
+              "documents": [
+                "Confirmation of Enrolment (CoE)"
+              ],
+              "when": "Before you apply",
+              "source": "https://www.studyaustralia.gov.au/en/plan-your-move/your-guide-to-visas/student-visa-subclass-500"
+            },
+            {
+              "id": "au-study-500-3",
+              "title": "Prove your money",
+              "plain": "Show 12 months of living costs and 12 months of course fees. Add travel to your budget too. Loans and scholarships can count.",
+              "documents": [
+                "Bank statements",
+                "Loan or scholarship letter"
+              ],
+              "cost": "AU$29,710 to show for living costs, plus fees",
+              "when": "When you apply",
+              "source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+            },
+            {
+              "id": "au-study-500-4",
+              "title": "Answer the Genuine Student questions",
+              "plain": "You explain why this course, why Australia and how it helps you, in up to 150 words each. Use your own true story and attach proof.",
+              "documents": [
+                "Transcripts",
+                "Work or family documents that support your answers"
+              ],
+              "when": "Inside the online form",
+              "source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500/genuine-student-requirement"
+            },
+            {
+              "id": "au-study-500-5",
+              "title": "Apply from the right place",
+              "plain": "Apply online from outside Australia, unless you meet an official exemption. You also need student health cover (OSHC). Most students can't include family now.",
+              "documents": [
+                "Passport",
+                "CoE",
+                "Health cover",
+                "English test, if asked"
+              ],
+              "cost": "From AU$2,500",
+              "when": "Before you travel",
+              "source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+            },
+            {
+              "id": "au-study-500-6",
+              "title": "Follow the work limits",
+              "plain": "You can work up to 48 hours every two weeks during classes, and with no limit in course breaks. Research master's and PhD students have no limit once their course starts.",
+              "documents": [
+                "Your visa conditions in VEVO, the official checker"
+              ],
+              "when": "Only after your course starts",
+              "source": "https://www.studyaustralia.gov.au/en/plan-your-move/your-guide-to-visas/student-visa-subclass-500"
+            }
+          ]
+        },
+        {
+          "id": "au-work-485",
+          "name": "Work after you graduate (Temporary Graduate visa, 485)",
+          "for": "You recently finished an eligible degree in Australia, and you're usually 35 or younger.",
+          "leads_to": "Live, work and study for 2 years after a bachelor's or coursework master's, or 3 after a research master's or PhD. It can't be extended, but you may qualify for another visa.",
+          "watch_out": "It's expensive, and the time to apply is short. Start saving and collecting papers before you graduate.",
+          "steps": [
+            {
+              "id": "au-work-485-1",
+              "title": "Check you're eligible",
+              "plain": "You need an eligible degree from a registered course. Any field is fine, but you must also meet the Australian study requirement.",
+              "documents": [
+                "Degree or completion letter",
+                "Transcripts"
+              ],
+              "when": "Before your last term",
+              "source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/post-higher-education-work"
+            },
+            {
+              "id": "au-work-485-2",
+              "title": "Get your English result",
+              "plain": "Check the accepted tests and scores on the page. They changed for tests taken from August 7, 2025. Some passports don't need a test.",
+              "documents": [
+                "English test result"
+              ],
+              "cost": "Check the price with the test provider",
+              "when": "Before you apply",
+              "source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/post-higher-education-work"
+            },
+            {
+              "id": "au-work-485-3",
+              "title": "Ask for the police check",
+              "plain": "You must show that you've applied for an Australian Federal Police check when you send the visa form.",
+              "documents": [
+                "Proof you applied for the police check"
+              ],
+              "cost": "Check the current police fee",
+              "when": "In the 12 months before you apply",
+              "source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/post-higher-education-work"
+            },
+            {
+              "id": "au-work-485-4",
+              "title": "Get health insurance",
+              "plain": "Everyone in the application needs suitable health insurance when you apply, and for the whole stay.",
+              "documents": [
+                "Insurance proof"
+              ],
+              "cost": "Depends on the insurer",
+              "when": "Before you apply",
+              "source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/post-higher-education-work"
+            },
+            {
+              "id": "au-work-485-5",
+              "title": "Apply on time",
+              "plain": "You must be in Australia, and have held a student visa in the last 6 months. Check the family rules first: they got stricter on November 13, 2026.",
+              "documents": [
+                "Passport",
+                "Degree",
+                "English result",
+                "Police check proof",
+                "Insurance"
+              ],
+              "cost": "From AU$5,750",
+              "when": "Within 6 months of finishing",
+              "source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/post-higher-education-work"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

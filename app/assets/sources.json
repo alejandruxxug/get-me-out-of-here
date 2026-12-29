@@ -1,0 +1,282 @@
+[
+  {
+    "name": "Hacker News: Who is hiring?",
+    "url": "https://news.ycombinator.com/submitted?id=whoishiring",
+    "kind": "job",
+    "country": "any",
+    "note": "New thread every month, often posted by the team itself; search for REMOTE, VISA and INTERN, because most jobs want experience.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "Y Combinator startup jobs",
+    "url": "https://www.ycombinator.com/jobs",
+    "kind": "job",
+    "country": "US",
+    "note": "Small startups where founders may read your message; many roles are in the US, so ask about visas early.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "Compiler, Language and Runtime Teams",
+    "url": "https://mgaudet.github.io/CompilerJobs/",
+    "kind": "job",
+    "country": "any",
+    "note": "A list of teams that build compilers and languages; it shows who to contact, not which jobs are open.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "LLVM forum: job postings",
+    "url": "https://discourse.llvm.org/c/community/job-postings/16",
+    "kind": "job",
+    "country": "any",
+    "note": "Compiler jobs posted inside the community; few posts, and many want experience.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "Python Job Board",
+    "url": "https://www.python.org/jobs/",
+    "kind": "job",
+    "country": "any",
+    "note": "Free board of the Python community, sometimes with internships; check the country and visa in each post.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "Remotive",
+    "url": "https://remotive.com/",
+    "kind": "job",
+    "country": "any",
+    "note": "Remote jobs in many fields; read the location line first, and you don't need a paid plan to look around.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "GameJobs.co",
+    "url": "https://gamejobs.co/",
+    "kind": "job",
+    "country": "any",
+    "note": "Game studio jobs from many companies; filter for junior roles and apply on the studio's own site.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "Work With Indies",
+    "url": "https://www.workwithindies.com/",
+    "kind": "job",
+    "country": "any",
+    "note": "Small game studios and a friendly community; roles are few, and the site warns that scammers copy its name.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "Hitmarker",
+    "url": "https://hitmarker.net/jobs",
+    "kind": "job",
+    "country": "any",
+    "note": "Game and esports jobs, internships included; check if the role is paid before you apply.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "Job Bank for foreign candidates",
+    "url": "https://www.jobbank.gc.ca/findajob/foreign-candidates",
+    "kind": "job",
+    "country": "CA",
+    "note": "Canadian government search for employers open to people abroad; a job offer alone isn't a work permit.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "UK register of licensed sponsors",
+    "url": "https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers",
+    "kind": "job",
+    "country": "GB",
+    "note": "Official list of employers that can sponsor a work visa; being on it doesn't mean they're hiring.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "Summer 2027 Internships (Simplify and Pitt CSC)",
+    "url": "https://github.com/SimplifyJobs/Summer2027-Internships",
+    "kind": "internship",
+    "country": "US",
+    "note": "Updated every day, and marks roles that don't sponsor visas or need US citizenship; always confirm on the company page.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "Internships 2027 (Zapply)",
+    "url": "https://github.com/zapplyjobs/Internships-2027",
+    "kind": "internship",
+    "country": "US",
+    "note": "Has a visa sponsor mark next to many roles; the marks may be automatic, so confirm with the company.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "2027 SWE College Jobs (SpeedyApply)",
+    "url": "https://github.com/speedyapply/2027-SWE-College-Jobs",
+    "kind": "internship",
+    "country": "any",
+    "note": "Software internships and first jobs, with a separate international list; don't assume a role sponsors visas.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "Canadian Tech Internships 2027",
+    "url": "https://github.com/negarprh/Canadian-Tech-Internships-2027",
+    "kind": "internship",
+    "country": "CA",
+    "note": "Tech internships across Canada; made for students already studying there, so check work permission first.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "IAESTE",
+    "url": "https://iaeste.org/internships",
+    "kind": "internship",
+    "country": "any",
+    "note": "Technical internships abroad for students; what you see depends on your country, so ask your local office about dates and fees.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "InterExchange Career Training USA",
+    "url": "https://www.interexchange.org/programs/career-training/",
+    "kind": "internship",
+    "country": "US",
+    "note": "J-1 visa sponsor for people who already found a US internship; ask for the full price before you start.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "Mitacs Globalink Research Internship",
+    "url": "https://www.mitacs.ca/our-programs/globalink-research-internship-students/",
+    "kind": "program",
+    "country": "CA",
+    "note": "A 12-week funded research summer in Canada for undergraduates from partner countries; 2027 is closed, and the call lasts about six weeks.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "Illinois summer research database",
+    "url": "https://researchops.web.illinois.edu/",
+    "kind": "program",
+    "country": "US",
+    "note": "Search summer research and filter for programs open to international students; check each program's own page too.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "CMU Robotics Institute Summer Scholars",
+    "url": "https://riss.ri.cmu.edu/",
+    "kind": "program",
+    "country": "US",
+    "note": "Robotics research summer, open until January 20; international students need a US university or a partner program.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "Google Summer of Code",
+    "url": "https://summerofcode.withgoogle.com/",
+    "kind": "program",
+    "country": "any",
+    "note": "Paid remote open-source work for beginners; 2027 applications run March 15 to 30, but contact projects earlier.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "Outreachy",
+    "url": "https://www.outreachy.org/",
+    "kind": "program",
+    "country": "any",
+    "note": "Remote paid internships (US$7,000) for people who face bias in tech; apply early, and check the student rules for your hemisphere.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "LFX Mentorship",
+    "url": "https://mentorship.linuxfoundation.org/",
+    "kind": "program",
+    "country": "any",
+    "note": "Remote open-source mentoring, often with a stipend; up to three applications per term, and not every program pays.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "MLH Fellowship",
+    "url": "https://fellowship.mlh.com/",
+    "kind": "program",
+    "country": "any",
+    "note": "Remote 12-week program with real open-source projects and a stipend; check dates and country rules before you apply.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "Igalia Coding Experience",
+    "url": "https://www.igalia.com/coding-experience/",
+    "kind": "program",
+    "country": "any",
+    "note": "A grant to learn open-source work with engineers, degree or not; 2026 is closed, so watch for the next call.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "EduCanada scholarships",
+    "url": "https://www.educanada.ca/scholarships-bourses/non_can/index.aspx?lang=eng",
+    "kind": "scholarship",
+    "country": "CA",
+    "note": "Official list by region, with ELAP for Latin America and the Caribbean; for many, a Canadian school must apply for you.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "Pearson Scholarship, University of Toronto",
+    "url": "https://future.utoronto.ca/pearson-scholarships",
+    "kind": "scholarship",
+    "country": "CA",
+    "note": "Covers a full four-year degree for international students; your high school must nominate you, and only one student a year.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "Foreign Fulbright Program",
+    "url": "https://foreign.fulbrightonline.org/about/foreign-student-program",
+    "kind": "scholarship",
+    "country": "US",
+    "note": "Graduate study or research in the US from 160+ countries; you apply in your home country, and dates differ.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "Knight-Hennessy Scholars",
+    "url": "https://knight-hennessy.stanford.edu/",
+    "kind": "scholarship",
+    "country": "US",
+    "note": "Up to three years of money for graduate study at Stanford; you must also get into a Stanford degree.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "Commonwealth Scholarships",
+    "url": "https://cscuk.fcdo.gov.uk/scholarships/",
+    "kind": "scholarship",
+    "country": "GB",
+    "note": "Master's and PhD funding for eligible Commonwealth countries; the 2027 Shared Scholarships closed on December 10, 2026.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "Chevening",
+    "url": "https://www.chevening.org/scholarships/",
+    "kind": "scholarship",
+    "country": "GB",
+    "note": "Fully funded one-year UK master's; you need 2,800 hours of work after your first degree, so plan ahead.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "Study Australia scholarships",
+    "url": "https://www.studyaustralia.gov.au/en/plan-your-studies/scholarships",
+    "kind": "scholarship",
+    "country": "AU",
+    "note": "Government starting point for Australian funding, including research degrees; most awards are requested through each university.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "ANU scholarships",
+    "url": "https://study.anu.edu.au/scholarships",
+    "kind": "scholarship",
+    "country": "AU",
+    "note": "Some fee discounts are automatic when you apply; a discount rarely covers living costs, so do the full budget.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "The GradCafe",
+    "url": "https://www.thegradcafe.com/",
+    "kind": "forum",
+    "country": "any",
+    "note": "See when people heard back from graduate schools; posts are self-reported, so don't judge your chances by them.",
+    "checked": "2026-12-28"
+  },
+  {
+    "name": "freeCodeCamp Forum",
+    "url": "https://forum.freecodecamp.org/",
+    "kind": "forum",
+    "country": "any",
+    "note": "Ask coding and career questions as a beginner; good for feedback, not for visa advice.",
+    "checked": "2026-12-28"
+  }
+]

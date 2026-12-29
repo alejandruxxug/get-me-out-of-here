@@ -53,6 +53,8 @@ Use `references/plan-template.md`. Ask where to keep it (a notes vault works wel
 | The full price in their currency | `real-cost` |
 | Choosing between options | `worth-it` |
 | Writing to offices, professors, companies | `email-wave` |
+| Learning which emails get answers | `email-iterator` |
+| Seeing everything sent, on a map | `shot-map` |
 | Paid work they can do from home | `remote-job-scout` |
 | A resume | `honest-resume`, then `hiring-panel` |
 | A GitHub profile | `github-glow-up` |
