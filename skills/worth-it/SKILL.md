@@ -1,6 +1,6 @@
 ---
 name: worth-it
-description: Decide in a few minutes whether a job, internship, scholarship or program is worth applying to, with a pass/fail gate and a 1 to 5 score, so effort goes to the best shots. Use this whenever the user has several options and asks which to apply to, "is this worth it", "should I apply", wants to apply to everything, or keeps a tracker of applications.
+description: Decide in a few minutes whether a job, internship, scholarship or program is worth applying to, with a pass/fail gate and a 1 to 5 score, so effort goes to the best shots. Use this whenever the user has several options and asks which to apply to, "is this worth it", "should I apply", wants to apply to everything, keeps a tracker of applications, or finds a great one and says "email them right now".
 ---
 
 # Worth It?
@@ -27,7 +27,17 @@ Allowed for my country and situation? Visa or remote from here? Still open? One 
 
 Dream schools can break the score rule, a few at a time. Label them lottery tickets.
 
-## 3. Apply and learn
+## 3. Found a good one? Move now
+Don't leave a 4 or 5 sitting in a list. In the same session:
+1. **Is it alive?** Check the posting date and the company's own job page. If it's old, the first question is "is this still open?"
+2. **Find the door.** Look for an address the company or founder published for hiring: the job page, the site, their own "Who is hiring?" post. Customer support is not the door, and guessed addresses aren't either.
+3. **Draft the email** with `email-wave`.
+4. **Bunch them up.** Look for two to four more that pass the gate, and draft those too, each written for its reader.
+5. **Review the batch,** then show every email and get a yes for each one.
+
+If the company asks for an application form, the email comes with the form, not in place of it.
+
+## 4. Apply and learn
 Find one person to write to, keep it short, follow up once. Every 15 applications, look at where people drop out and change **one** thing.
 
 Don't use the score to scare someone away from their first application. If it's a 3 and they're excited, let them shoot.

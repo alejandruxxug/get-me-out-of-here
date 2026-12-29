@@ -22,10 +22,19 @@ Under about 180 words:
 4. One or two proofs that fit this reader
 5. Thanks, name, city, one link
 
+**For jobs, the email is the first impression, so it has to hit like a resume.** The subject and first sentence carry the best proof, ideally with a number. Distance, visa and missing requirements come after the reader has a reason to care, as one easy question. Every technical comparison must survive an engineer's follow-up.
+
 Admit it when a requirement isn't met: "I understand I don't meet this today. Is there another way?" Ask for a path, don't beg.
 
 **Professors:** read one paper and ask one real question about it.
 **Startups:** use the product first. A real bug report beats a compliment.
+
+## The panel (for the shots that matter)
+Before showing a batch, let seven separate reviewers try to reject it, each alone: the inbox filter, the hiring manager, a rival applicant, the CEO on their phone, a recruiter with 30 seconds, the future teammate, and a fact-checker. Give them the emails, the postings and the resume. Ask for a verdict, the line that hurts most, and a rewrite that uses only known facts.
+
+Then fix what several of them flagged, and anything untrue even if only one saw it. Then warm it up again, because seven opinions can sand an email down to nothing. A person reads it, not a bot: tell the proof as a small story, keep one detail only this person would write, and read it aloud. If it sounds like a form letter, it isn't done. Don't invent feelings or opinions for them; ask. The idea comes from `hiring-panel`.
+
+It costs seven agents, so use one panel per batch, not one per email.
 
 ## Sending
 1. Create drafts, show them, get the yes, send.

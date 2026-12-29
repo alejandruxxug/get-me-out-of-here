@@ -15,6 +15,8 @@ python3 scripts/hn_jobs.py --months 3 --country colombia --region "latam|latin a
 
 It uses the public Hacker News search API, with no login. It prints internships and student roles first, then junior roles open worldwide or to the region. `--grep "ocaml|compiler"` adds a search of your own.
 
+**More places to look:** GitHub repositories that track internships. Search for the year plus "internships", and prefer ones updated this week with a visa column or a downloadable file. Filter by visa, country and pay currency, and read the visa sentence itself: "we do not sponsor" also contains the word "sponsor".
+
 ## 2. Open the real posting
 The thread is only a lead. On the company's page check:
 - **Where:** "remote" may mean remote inside one country
@@ -31,7 +33,7 @@ Look for a product, public code, named people and a normal application. Warn abo
 | Job | Pay | Hours | They want | I have | Problem |
 |---|---|---|---|---|---|
 
-Score each one with `worth-it`.
+Score each one with `worth-it`. For a 4 or 5, find the contact and draft the email in the same session.
 
 Put one job at the top. Add up its hours with study and current work, and say so if it doesn't fit in a week.
 
