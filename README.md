@@ -1,5 +1,7 @@
 # get-me-out-of-here
 
+*Feeling stuck? Pick up the job shovel.* ⛏️
+
 Open-source [Claude Code](https://claude.com/claude-code) skills for **students and juniors who want to move abroad and don't have much money**.
 
 Moving abroad is a hundred small questions: can I even apply, what does it really cost, who do I email, what do I say. Each skill takes one of them.
