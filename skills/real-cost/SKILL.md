@@ -31,6 +31,7 @@ Tuition is only part of the bill. A clear number is less scary than a vague one.
 3. **A loan is not a scholarship,** including forgivable ones: under what conditions is it forgiven, and what happens if they leave early?
 4. Living with family or friends: what does it really save after transport?
 5. What must be shown in a bank account before the visa?
+6. **Campus jobs:** show the pay as its own line, before taxes, at 10 hours a week. Look for benefits too: an RA job can include a free room, which may be worth more than the pay. Never count a job they don't have yet as part of "I can afford it"
 
 ## Say it kindly
 Compare with the person's money line. Say plainly when something doesn't fit, then show the cheapest road that does. If they're sad about the number, stay with that a moment before offering the next table.

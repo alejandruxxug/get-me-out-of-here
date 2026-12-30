@@ -1,6 +1,6 @@
 ---
 name: transfer-and-aid
-description: Check whether an international undergraduate can transfer to a university abroad and afford it, covering eligibility, credit limits, aid for international transfers, tests, letters, deadlines, and demonstrated interest. Use this whenever the user names a university and says "transfer", asks about need-blind or full-need aid, merit scholarships for transfers, the CSS Profile, SAT for transfers, or "could I get into X". Also use it when a video promises a big scholarship at a specific university.
+description: Check whether an international undergraduate can transfer to a university abroad and afford it, covering eligibility, credit limits, aid for international transfers, tests, letters, deadlines, and demonstrated interest. Use this whenever the user names a university and says "transfer", asks about need-blind or full-need aid, merit scholarships for transfers, the CSS Profile, SAT for transfers, or "could I get into X". Also use it when a video promises a big scholarship at a specific university. Also use it for "in-state tuition for international students", "out-of-state tuition waiver", or campus jobs that lower tuition or give free housing.
 ---
 
 # Transfer and Aid
@@ -18,12 +18,17 @@ The question isn't "is this university generous?" It's "is it generous to **inte
 7. **Two deadlines:** admission and aid. Some awards require being admitted **before** the award deadline.
 8. **Acceptance rate for transfers,** with the year and source. Say so if it isn't published.
 
+**Public university in the US?** Read `references/in-state-price.md` first. Some charge international transfers the in-state price, automatically, through a small scholarship, or with a campus job. For someone who can pay part of the bill, this is often the best road.
+
+**Many schools to check?** Dig and pan: parallel helpers on Sonnet search broad to specific, then you open the official page of every school you recommend. The full method is in `window-finder` (`references/dig-and-pan.md`).
+
 ## Double-check every no
 A "no" only counts after a second, deeper look:
 - Read the school's own transfer page **and** its aid page. They often disagree, and the transfer page is usually the specific one.
 - "Very limited" or "rare" is not zero. Say what it costs to try: fee, forms, letters, hours.
 - An average award across all students says nothing about what this person would pay.
 - Check a yes just as hard: some schools are need-blind but closed to juniors, or closed in that major.
+- When the money limit or the plan changes, look again at the old nos.
 - If it's still a no, write the exact reason, so nobody checks it a third time.
 
 ## Asking for letters

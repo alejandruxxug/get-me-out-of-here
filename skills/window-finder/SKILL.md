@@ -24,6 +24,8 @@ Check these **before** describing how good a program is. One clear "no" ends it.
 
 "Not stated" is not a no. It becomes a question for `email-wave`.
 
+**Many places to check?** Dig and pan: send parallel helpers on Sonnet, broad to specific, then check the gold yourself. Read `references/dig-and-pan.md` before starting.
+
 ### 3. Verify
 - Official page first. Blogs and social posts are leads, not sources.
 - If two sources disagree, show both and mark ⚠️.
