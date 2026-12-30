@@ -24,6 +24,7 @@ Moving abroad is a hundred small questions: can I even apply, what does it reall
 | [`remote-job-scout`](skills/remote-job-scout/SKILL.md) | Searches Hacker News "Who is hiring?" for internships and remote jobs open to your country. Includes a small script. |
 | [`honest-resume`](skills/honest-resume/SKILL.md) | One page where you can defend every line, including the work you did with AI. |
 | [`hiring-panel`](skills/hiring-panel/SKILL.md) | Seven Claudes try to reject your resume, then rebuild it. By [Alex Chen](https://github.com/alexyc9381/hiring-panel-skill), included unmodified. |
+| [`essay-panel`](skills/essay-panel/SKILL.md) | Helps you find the story for your personal essay, in your own words, then seven readers judge it like admissions people. It never writes it for you. |
 | [`github-glow-up`](skills/github-glow-up/SKILL.md) | A GitHub profile a stranger understands in ten seconds. |
 | [`say-it-out-loud`](skills/say-it-out-loud/SKILL.md) | Mock interviews for people who freeze or think they're cooked. |
 

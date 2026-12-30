@@ -57,6 +57,7 @@ Use `references/plan-template.md`. Ask where to keep it (a notes vault works wel
 | Seeing everything sent, on a map | `shot-map` |
 | Paid work they can do from home | `remote-job-scout` |
 | A resume | `honest-resume`, then `hiring-panel` |
+| A personal essay or statement | `essay-panel` |
 | A GitHub profile | `github-glow-up` |
 | Interview nerves | `say-it-out-loud` |
 
