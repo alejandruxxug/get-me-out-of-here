@@ -1,6 +1,6 @@
 ---
 name: github-glow-up
-description: Review and improve a GitHub profile so a recruiter, professor or admissions reader understands the person in ten seconds, without copying anyone else's. Covers the README, bio, pinned repos and what to hide. Use this whenever the user asks "look at my GitHub", wants a profile README, likes a friend's profile, or is about to send their GitHub link to someone.
+description: Review and improve a GitHub profile so a recruiter, professor or admissions reader understands the person in ten seconds, without copying anyone else's. Covers the README, bio, pinned repos and what to hide. Use this whenever the user asks "look at my GitHub", wants a profile README, likes a friend's profile, or is about to send their GitHub link to someone. Also makes animated project cards for the README, for requests like "make my GitHub look like a portfolio" or "animated README".
 ---
 
 # GitHub Glow-Up
@@ -18,6 +18,8 @@ Read the repositories, languages and commit history before writing claims. "Buil
 - One idea that's only theirs, such as an intro written in their own programming language. **Run any code you show**
 - A short human part: games, music, whatever they want public
 - If a friend's profile inspired it, borrow the structure and never the words or art
+
+**Want it to move?** For a portfolio look, where each project has its own little animation, read `references/animated-cards.md`. Good for games, art and tools with something to show.
 
 Leave out plans to leave a job or country, private life, and jokes a stranger would misread.
 
