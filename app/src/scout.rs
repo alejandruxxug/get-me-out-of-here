@@ -7,17 +7,36 @@ use crate::{
 };
 use chrono::NaiveDate;
 use eframe::egui::{
-    self, Align, Color32, Layout, Margin, Rect, RichText, ScrollArea, Sense, Ui, UiBuilder, pos2,
-    vec2,
+    self, Align, Color32, Layout, Margin, Rect, RichText, ScrollArea, Sense, TextEdit, Ui,
+    UiBuilder, pos2, vec2,
 };
 use shot_map::{
-    data::{Data, Find, FindKind, FindStatus},
-    library::{self, Source},
+    data::{self, Data, Find, FindKind, FindStatus},
+    library::{self, Degree, Source},
 };
+
+#[derive(Clone, Copy, Default, PartialEq)]
+enum Tab {
+    #[default]
+    Finds,
+    Degrees,
+    Places,
+}
+
+/// The email the person is reading, while its panel is open.
+struct Letter {
+    id: String,
+    subject: String,
+    text: String,
+}
 
 #[derive(Default)]
 pub struct Scout {
-    places: bool,
+    tab: Tab,
+    wish: String,
+    letter: Option<Letter>,
+    level: Option<FindKind>,
+    state: Option<String>,
     want: Option<FindKind>,
     kind: Option<FindKind>,
     country: Option<String>,
@@ -28,12 +47,16 @@ pub struct Scout {
     go_to: Option<String>,
 }
 
-const KINDS: [(Option<FindKind>, &str); 5] = [
+const KINDS: [(Option<FindKind>, &str); 9] = [
     (None, "All"),
     (Some(FindKind::Job), "Jobs"),
     (Some(FindKind::Internship), "Internships"),
     (Some(FindKind::Scholarship), "Scholarships"),
     (Some(FindKind::Program), "Programs"),
+    (Some(FindKind::Bachelors), "Bachelor's"),
+    (Some(FindKind::Masters), "Master's"),
+    (Some(FindKind::Phd), "PhD"),
+    (Some(FindKind::Transfer), "Transfer"),
 ];
 
 fn kind_name(kind: FindKind) -> &'static str {
@@ -42,6 +65,10 @@ fn kind_name(kind: FindKind) -> &'static str {
         FindKind::Internship => "Internship",
         FindKind::Scholarship => "Scholarship",
         FindKind::Program => "Program",
+        FindKind::Bachelors => "Bachelor's",
+        FindKind::Masters => "Master's",
+        FindKind::Phd => "PhD",
+        FindKind::Transfer => "Transfer",
     }
 }
 
@@ -79,6 +106,11 @@ fn same(a: &str, b: &str) -> bool {
 /// The kind of a source is free text: "internship board" and "Internships" both count.
 fn fits_kind(source: &Source, kind: FindKind) -> bool {
     let text = source.kind.to_lowercase();
+    // Degrees are listed under programs and scholarships.
+    let degree = FindKind::ALL[4..].contains(&kind);
+    if degree && (text.contains("program") || text.contains("scholarship")) {
+        return true;
+    }
     text.contains(&kind_name(kind).to_lowercase()) || text == "all" || text == "any"
 }
 
@@ -147,13 +179,18 @@ impl Scout {
         *self = Scout {
             go_to: Some(id.to_owned()),
             want: self.want,
+            wish: std::mem::take(&mut self.wish),
             ..Default::default()
         };
     }
 
     #[cfg(debug_assertions)]
-    pub fn show_places(&mut self) {
-        self.places = true;
+    pub fn show_tab(&mut self, name: &str) {
+        self.tab = match name {
+            "places" => Tab::Places,
+            "degrees" => Tab::Degrees,
+            _ => Tab::Finds,
+        };
     }
 
     pub fn show(
@@ -184,38 +221,49 @@ impl Scout {
         ui.scope_builder(UiBuilder::new().id_salt("found").max_rect(main), |ui| {
             let finds = data.map_or(&[][..], |d| &d.finds);
             let tabs = [
-                (false, plural(finds.len(), "find", "finds")),
-                (true, "Places to look".to_owned()),
+                (Tab::Finds, plural(finds.len(), "find", "finds")),
+                (Tab::Degrees, "Degrees".to_owned()),
+                (Tab::Places, "Places to look".to_owned()),
             ];
-            if let Some(places) = pixel::choice(ui, self.places, &tabs) {
-                self.places = places;
+            if let Some(tab) = pixel::choice(ui, self.tab, &tabs) {
+                self.tab = tab;
             }
             ui.add_space(6.0);
-            if self.places {
-                self.sources(ui, acts);
-            } else {
-                self.finds(ui, finds, today, acts);
+            match self.tab {
+                Tab::Finds => self.finds(ui, finds, today, can_ask, acts),
+                Tab::Degrees => self.degrees(ui, finds, acts),
+                Tab::Places => self.sources(ui, acts),
             }
         });
     }
 
     /// The left column: what to scout for, the button and the honest small print.
     fn send(&mut self, ui: &mut Ui, data: Option<&Data>, can_ask: bool, acts: &mut Vec<Act>) {
-        ui.label(RichText::new("Send a scout").font(theme::pixel(theme::TITLE)));
+        ui.label(RichText::new("What do you want?").font(theme::pixel(theme::TITLE)));
         let goal = data.and_then(|d| d.goal.as_deref());
         let place = goal.map_or("abroad".into(), |g| {
             format!("in {}", in_a_sentence(&country_name(g)))
         });
         let text = format!(
-            "Claude opens in your terminal, looks for chances {place}, checks each one on its \
-             official page and adds the good ones here. It won't apply or send anything."
+            "Claude opens in your terminal and digs {place}, round after round, until there's an \
+             email or an application you can send. You send it, never Claude."
         );
         wrapped(ui, &text, theme::TEXT);
         if goal.is_none() && text_button(ui, "Pick a goal country").clicked() {
             acts.push(Act::View(View::Pathway));
         }
         ui.add_space(8.0);
-        let options: Vec<_> = KINDS[..4]
+        let hint = "A paid robotics internship. Or a master's I can afford near the sea.";
+        let wish = TextEdit::multiline(&mut self.wish)
+            .hint_text(RichText::new(hint).color(theme::QUIET))
+            .background_color(theme::RAISED)
+            .margin(Margin::symmetric(10, 8))
+            .char_limit(300)
+            .desired_rows(3)
+            .desired_width(ui.available_width() - 8.0);
+        ui.add(wish);
+        ui.add_space(8.0);
+        let options: Vec<_> = KINDS
             .iter()
             .map(|(k, name)| (*k, (*name).to_owned()))
             .collect();
@@ -230,9 +278,9 @@ impl Scout {
             };
             let size = vec2(ui.available_width() - 8.0, 62.0);
             let (id, place) = ui.allocate_space(size);
-            let response = pixel::button_at(ui, place, id, "SCOUT", look, false);
+            let response = pixel::button_at(ui, place, id, "DIG", look, false);
             if response.clicked() {
-                acts.push(Act::Scout(self.want));
+                acts.push(Act::Dig(self.wish.trim().to_owned(), self.want));
             }
         });
         if !can_ask {
@@ -249,12 +297,18 @@ impl Scout {
         quiet(ui, text);
     }
 
-    fn finds(&mut self, ui: &mut Ui, finds: &[Find], today: NaiveDate, acts: &mut Vec<Act>) {
+    fn finds(
+        &mut self,
+        ui: &mut Ui,
+        finds: &[Find],
+        today: NaiveDate,
+        can_ask: bool,
+        acts: &mut Vec<Act>,
+    ) {
         if finds.is_empty() {
             ui.add_space(20.0);
             ui.label(RichText::new("No finds yet").font(theme::pixel(theme::TITLE)));
-            let text =
-                "Send a scout, or open \u{201c}Places to look\u{201d} and explore on your own.";
+            let text = "Say what you want and dig, or pick one from \u{201c}Degrees\u{201d}.";
             wrapped(ui, text, theme::QUIET);
             return;
         }
@@ -294,10 +348,165 @@ impl Scout {
                 }
                 for find in shown {
                     let chosen = go_to.as_ref() == Some(&find.id);
-                    let rect = card(ui, |ui| find_card(ui, find, today, acts));
+                    let rect = card(ui, |ui| {
+                        find_card(ui, find, today, acts);
+                        self.send_row(ui, find, can_ask, acts);
+                    });
                     if chosen {
                         ui.scroll_to_rect(rect, Some(Align::TOP));
                     }
+                }
+                ui.add_space(12.0);
+            });
+    }
+
+    /// Opens a find's email.
+    pub fn read(&mut self, find: &Find) {
+        self.letter = Some(Letter {
+            id: find.id.clone(),
+            subject: find.subject.clone().unwrap_or_default(),
+            text: find.draft.clone().unwrap_or_default(),
+        });
+    }
+
+    /// Under a find: how to send it, and the email itself when it's open.
+    fn send_row(&mut self, ui: &mut Ui, find: &Find, can_ask: bool, acts: &mut Vec<Act>) {
+        if find.status == FindStatus::Applied {
+            return;
+        }
+        let email = find.email.as_deref().and_then(data::address);
+        let page = web_link(find.apply.as_deref());
+        if email.is_none() && page.is_none() {
+            return;
+        }
+        let drafted = find.draft.as_ref().is_some_and(|d| !d.trim().is_empty());
+        let open = self.letter.as_ref().is_some_and(|l| l.id == find.id);
+        ui.add_space(6.0);
+        ui.horizontal_wrapped(|ui| {
+            if email.is_some() && (drafted || open) {
+                let name = if open {
+                    "Close email"
+                } else {
+                    "Read the email"
+                };
+                if pixel::button(ui, name, WARM, open).clicked() {
+                    self.close_letter(acts);
+                    if !open {
+                        self.read(find);
+                    }
+                }
+            } else if email.is_some() {
+                let ask = ui.add_enabled_ui(can_ask, |ui| {
+                    pixel::button(ui, "Write the email", PLAIN, false)
+                });
+                if ask
+                    .inner
+                    .on_hover_text("Claude drafts it with you")
+                    .clicked()
+                {
+                    acts.push(Act::Write(find.id.clone()));
+                }
+            }
+            if let Some(page) = page
+                && pixel::button(ui, "Apply", WARM, false)
+                    .on_hover_text(page)
+                    .clicked()
+            {
+                acts.push(Act::Open(page.to_owned()));
+            }
+            let sent = pixel::button(ui, "I sent it", PLAIN, false);
+            if sent
+                .on_hover_text("Puts it on your map. Only after you really sent it")
+                .clicked()
+            {
+                if open {
+                    self.close_letter(acts);
+                }
+                acts.push(Act::Sent(find.id.clone()));
+            }
+        });
+        let Some((letter, email)) = self.letter.as_mut().filter(|l| l.id == find.id).zip(email)
+        else {
+            return;
+        };
+        ui.add_space(6.0);
+        wrapped(ui, &format!("To: {email}"), theme::TEXT);
+        let width = ui.available_width() - 8.0;
+        let subject = TextEdit::singleline(&mut letter.subject)
+            .hint_text("Subject")
+            .background_color(theme::RAISED)
+            .margin(Margin::symmetric(10, 8))
+            .desired_width(width);
+        ui.add(subject);
+        ui.add_space(4.0);
+        let text = TextEdit::multiline(&mut letter.text)
+            .background_color(theme::RAISED)
+            .margin(Margin::symmetric(10, 8))
+            .desired_rows(6)
+            .desired_width(width);
+        ui.add(text);
+        quiet(
+            ui,
+            "Read it and make it yours. Nothing goes out until you press send there.",
+        );
+        ui.horizontal_wrapped(|ui| {
+            if pixel::button(ui, "Open in Gmail", PLAIN, false).clicked() {
+                acts.push(Act::Open(gmail(email, &letter.subject, &letter.text)));
+            }
+            if pixel::button(ui, "Open in mail app", PLAIN, false).clicked() {
+                acts.push(Act::Mail(mailto(email, &letter.subject, &letter.text)));
+            }
+            if pixel::button(ui, "Copy", PLAIN, false).clicked() {
+                acts.push(Act::Copy(letter.text.clone()));
+            }
+        });
+    }
+
+    /// Closes the email and keeps what the person changed.
+    fn close_letter(&mut self, acts: &mut Vec<Act>) {
+        if let Some(letter) = self.letter.take() {
+            acts.push(Act::Draft(letter.id, letter.subject, letter.text));
+        }
+    }
+
+    /// The degrees that ship with the app.
+    fn degrees(&mut self, ui: &mut Ui, finds: &[Find], acts: &mut Vec<Act>) {
+        let all = library::degrees();
+        let levels: Vec<_> = std::iter::once(&KINDS[0])
+            .chain(&KINDS[5..])
+            .map(|(k, name)| (*k, (*name).to_owned()))
+            .collect();
+        if let Some(level) = pixel::choice(ui, self.level, &levels) {
+            self.level = level;
+        }
+        let states = distinct(all.iter().map(|d| d.state.as_str()));
+        ui.horizontal_wrapped(|ui| {
+            menu(ui, "State", &mut self.state, &states, |s| s.clone());
+        });
+        ui.add_space(4.0);
+        let shown: Vec<(usize, &Degree)> = all
+            .iter()
+            .enumerate()
+            .filter(|(_, d)| self.level.is_none_or(|l| d.level == l))
+            .filter(|(_, d)| self.state.as_ref().is_none_or(|s| same(s, &d.state)))
+            .collect();
+        ScrollArea::vertical()
+            .id_salt("degrees")
+            .auto_shrink(false)
+            .show(ui, |ui| {
+                let text = "Each one was read on its official page that day. Prices and rules \
+                            change, so open the page before you count on one.";
+                quiet(ui, text);
+                if shown.is_empty() {
+                    quiet(ui, "Nothing matches these filters.");
+                }
+                for (n, degree) in shown {
+                    let kept = finds.iter().any(|f| {
+                        f.kind == degree.level
+                            && same(&f.place, &degree.name)
+                            && f.url == degree.source
+                    });
+                    card(ui, |ui| degree_card(ui, n, degree, kept, acts));
                 }
                 ui.add_space(12.0);
             });
@@ -349,6 +558,109 @@ impl Scout {
                 ui.add_space(12.0);
             });
     }
+}
+
+fn degree_title(degree: &Degree) -> String {
+    let kind = kind_name(degree.level);
+    if degree.unit.is_empty() {
+        kind.to_owned()
+    } else {
+        format!("{kind}: {}", degree.unit)
+    }
+}
+
+/// A degree from the app's list, as a find of the person's own.
+pub fn to_find(degree: &Degree) -> Find {
+    let text = |t: &str| Some(t.trim().to_owned()).filter(|t| !t.is_empty());
+    let date = day(&degree.deadline);
+    let mut note = vec![degree.catch.clone()];
+    if date.is_none() && !degree.deadline.is_empty() {
+        note.push(format!("Dates: {}", degree.deadline));
+    }
+    note.retain(|n| !n.trim().is_empty());
+    Find {
+        id: String::new(),
+        title: degree_title(degree),
+        place: degree.name.clone(),
+        kind: degree.level,
+        country: "US".into(),
+        city: None,
+        lat: None,
+        lon: None,
+        url: degree.source.clone(),
+        deadline: date.map(|d| d.to_string()),
+        pay: text(&degree.money),
+        visa: text(&degree.who),
+        fit: None,
+        checked: degree.checked.clone(),
+        status: FindStatus::Saved,
+        note: text(&note.join(" ")),
+        apply: text(&degree.apply),
+        email: text(&degree.email),
+        subject: None,
+        draft: None,
+        extra: Default::default(),
+    }
+}
+
+fn degree_card(ui: &mut Ui, n: usize, degree: &Degree, kept: bool, acts: &mut Vec<Act>) {
+    top_row(ui, &degree.name, 170.0, |ui| {
+        if kept {
+            ui.label(theme::read("Saved").color(theme::MINT));
+        } else if pixel::button(ui, "Save", PLAIN, false).clicked() {
+            acts.push(Act::Keep(n));
+        }
+        open_button(ui, &degree.source, acts);
+    });
+    let facts = format!("{}, {}", degree_title(degree), degree.state);
+    wrapped(ui, &facts, theme::QUIET);
+    for (name, text) in [
+        ("Money", &degree.money),
+        ("Who", &degree.who),
+        ("How long", &degree.length),
+        ("Dates", &show_checked(&degree.deadline)),
+        ("Tests", &degree.tests),
+        ("Fee", &degree.fee),
+        ("The catch", &degree.catch),
+    ] {
+        if !text.trim().is_empty() {
+            wrapped(ui, &format!("{name}: {text}"), theme::TEXT);
+        }
+    }
+    let checked = format!("Checked {}", show_checked(&degree.checked));
+    wrapped(ui, &checked, theme::QUIET);
+}
+
+/// Text for a link. Everything but plain letters and digits is written as %XX.
+fn encode(text: &str) -> String {
+    let mut out = String::new();
+    for b in text.replace("\r\n", "\n").replace('\n', "\r\n").bytes() {
+        if b.is_ascii_alphanumeric() || b"-_.~".contains(&b) {
+            out.push(b as char);
+        } else {
+            out += &format!("%{b:02X}");
+        }
+    }
+    out
+}
+
+/// A new, unsent message in Gmail.
+fn gmail(to: &str, subject: &str, text: &str) -> String {
+    format!(
+        "https://mail.google.com/mail/?view=cm&fs=1&to={}&su={}&body={}",
+        encode(to),
+        encode(subject),
+        encode(text)
+    )
+}
+
+fn mailto(to: &str, subject: &str, text: &str) -> String {
+    let to = encode(to).replace("%40", "@");
+    format!(
+        "mailto:{to}?subject={}&body={}",
+        encode(subject),
+        encode(text)
+    )
 }
 
 fn find_card(ui: &mut Ui, find: &Find, today: NaiveDate, acts: &mut Vec<Act>) {
@@ -565,6 +877,16 @@ mod tests {
         order(&mut list, today);
         let titles: Vec<_> = list.iter().map(|f| f.title.as_str()).collect();
         assert_eq!(titles, ["soon", "none", "closed", "skipped"]);
+    }
+
+    #[test]
+    fn an_email_link_holds_only_what_it_should() {
+        let link = mailto("a+b@c.example", "Hi & bye?", "One\n\u{e9}&cc=x@y.z");
+        assert_eq!(
+            link,
+            "mailto:a%2Bb@c.example?subject=Hi%20%26%20bye%3F&body=One%0D%0A%C3%A9%26cc%3Dx%40y.z"
+        );
+        assert!(web_link(Some(&gmail("a@b.c", "x y", "z"))).is_some());
     }
 
     #[test]

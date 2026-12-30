@@ -9,6 +9,7 @@ mod pixel;
 mod scout;
 mod theme;
 mod tiles;
+mod todo;
 
 use app::{App, Source};
 use eframe::egui;
@@ -19,7 +20,7 @@ const HELP: &str = "Shot map: the emails and applications you sent abroad, on a 
   --data <file.json>       the shots file (else SHOT_MAP_DATA, else ~/.get-me-out-of-here/shots.json)
   --sample                 show the sample data
   --screenshot <out.png>   save a picture of the finished map and exit
-  --view <map|scout|pathway>  the view to open with
+  --view <map|todo|scout|pathway>  the view to open with
   --size <width>x<height>  window size, 1280x800 if left out";
 
 #[derive(Default)]
@@ -69,8 +70,10 @@ fn args() -> Result<Args, String> {
             "--view" => {
                 let text = value()?;
                 let view = app::View::named(&text.to_string_lossy());
-                out.view = Some(view.ok_or("--view is map, scout or pathway")?);
+                out.view = Some(view.ok_or("--view is map, todo, scout or pathway")?);
             }
+            #[cfg(debug_assertions)]
+            "--tab" => out.stage.tab = Some(value()?.to_string_lossy().into()),
             #[cfg(debug_assertions)]
             "--places" => out.stage.places = true,
             #[cfg(debug_assertions)]

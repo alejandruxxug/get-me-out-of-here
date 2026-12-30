@@ -16,6 +16,15 @@ People leave out their best material. Ask about, and with permission look at:
 
 When opening contracts, read only the role, dates and type. Leave ID numbers, bank details and amounts out of the chat and the files.
 
+### Not enough yet? Make something small and true
+A break is a good time, and one finished thing beats five ideas. This takes one to three weeks:
+1. **Notice a problem** near them: a shop that takes orders on paper, a club that schedules by chat, something at home. Keep a list for a few days of everything that annoys them or others, then pick one. Another to-do app proves little.
+2. **Build the smallest fix.** AI tools are fine. They choose what it does and what to leave out, and they must be able to explain how it works.
+3. **Give it to real people** who have that problem, not only friends being nice. Watch one of them use it without helping. Fix what confused them.
+4. **Write down what happened:** how many people used it, for how long, what changed because of them. That becomes the bullet: the problem, what they built, **who used it**.
+
+Ask a business before using its name, data or logo, and never put real customer data in a prototype. "Shown to the owner" and "used by the shop" are different claims. If nobody used it, say it's a prototype.
+
 ## 2. Interview for each bullet
 What was the problem? What did you do? What changed, and how do you know?
 

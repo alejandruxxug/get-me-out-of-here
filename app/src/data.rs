@@ -109,14 +109,22 @@ pub enum FindKind {
     Internship,
     Scholarship,
     Program,
+    Bachelors,
+    Masters,
+    Phd,
+    Transfer,
 }
 
 impl FindKind {
-    pub const ALL: [FindKind; 4] = [
+    pub const ALL: [FindKind; 8] = [
         FindKind::Job,
         FindKind::Internship,
         FindKind::Scholarship,
         FindKind::Program,
+        FindKind::Bachelors,
+        FindKind::Masters,
+        FindKind::Phd,
+        FindKind::Transfer,
     ];
 }
 
@@ -177,8 +185,136 @@ pub struct Find {
     pub status: FindStatus,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub note: Option<String>,
+    /// The page with the application form.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub apply: Option<String>,
+    /// The address to write to, as their own page shows it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub email: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub subject: Option<String>,
+    /// The email, written but not sent.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub draft: Option<String>,
     #[serde(flatten)]
     pub extra: Map<String, Value>,
+}
+
+/// One plain email address, or nothing. It ends up in a link, so odd ones are left out.
+pub fn address(text: &str) -> Option<&str> {
+    let text = text.trim();
+    let (name, host) = text.split_once('@')?;
+    let plain = |t: &str, more: &str| {
+        !t.is_empty()
+            && t.chars()
+                .all(|c| c.is_ascii_alphanumeric() || more.contains(c))
+    };
+    let dots = host.contains('.') && host.split('.').all(|part| !part.is_empty());
+    (plain(name, "._%+-") && plain(host, ".-") && dots).then_some(text)
+}
+
+/// The person sent it: the find goes on the map as a shot. Returns the day to write again.
+pub fn sent(data: &mut Data, id: &str, today: chrono::NaiveDate) -> Result<String, String> {
+    let find = data.finds.iter_mut().find(|f| f.id == id);
+    let find = find.ok_or("That find is no longer in the file.")?;
+    if find.status == FindStatus::Applied {
+        return Err("That one is already on the map.".into());
+    }
+    let email = find.email.as_deref().and_then(address);
+    let written = find.draft.as_ref().is_some_and(|d| !d.trim().is_empty());
+    let to = match (email, &find.apply) {
+        (Some(email), None) => email.to_owned(),
+        (Some(email), _) if written => email.to_owned(),
+        (_, Some(page)) => page.clone(),
+        _ => find.url.clone(),
+    };
+    let next = (today + chrono::Days::new(14)).to_string();
+    let city = find.city.clone().filter(|c| !c.trim().is_empty());
+    let shot = Shot {
+        id: None,
+        place: if find.place.is_empty() {
+            find.title.clone()
+        } else {
+            find.place.clone()
+        },
+        what: find.title.clone(),
+        lat: city.as_ref().and(find.lat),
+        lon: city.as_ref().and(find.lon),
+        city: city.unwrap_or_else(|| "Remote".into()),
+        to,
+        sent: today.to_string(),
+        status: Status::Sent,
+        follow_up: Some(next.clone()),
+        note: None,
+        projects: vec![],
+        extra: Map::new(),
+    };
+    find.status = FindStatus::Applied;
+    data.shots.push(shot);
+    fill_ids(data);
+    Ok(next)
+}
+
+/// A small part of a to-do.
+#[derive(Clone, Serialize, Deserialize)]
+pub struct TodoStep {
+    pub text: String,
+    #[serde(default)]
+    pub done: bool,
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl TodoStep {
+    pub fn new(text: String) -> Self {
+        TodoStep {
+            text,
+            done: false,
+            extra: Map::new(),
+        }
+    }
+}
+
+/// Something the person has to do themselves.
+#[derive(Clone, Serialize, Deserialize)]
+pub struct Todo {
+    /// Short and unique. Never empty after `load`, which fills it in like a shot's.
+    #[serde(default)]
+    pub id: String,
+    pub text: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub due: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub note: Option<String>,
+    /// About how long it takes.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub minutes: Option<u32>,
+    /// The page where it happens.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub link: Option<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub steps: Vec<TodoStep>,
+    /// The day it was finished. Not there while it's open.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub done: Option<String>,
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl Todo {
+    pub fn new(text: String, due: Option<String>) -> Self {
+        Todo {
+            id: String::new(),
+            text,
+            due,
+            note: None,
+            minutes: None,
+            link: None,
+            steps: vec![],
+            done: None,
+            extra: Map::new(),
+        }
+    }
 }
 
 #[derive(Clone, Serialize, Deserialize)]
@@ -195,6 +331,8 @@ pub struct Data {
     pub shots: Vec<Shot>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub finds: Vec<Find>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub todos: Vec<Todo>,
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
@@ -232,7 +370,7 @@ fn new_id(name: &str, taken: &mut HashSet<String>) -> String {
     id
 }
 
-/// Gives every shot and find without an id a new one. If two have the same id, the first keeps it.
+/// Gives every shot, find and to-do without an id a new one. If two have the same id, the first keeps it.
 pub fn fill_ids(data: &mut Data) {
     let mut taken = HashSet::new();
     for shot in &mut data.shots {
@@ -257,6 +395,15 @@ pub fn fill_ids(data: &mut Data) {
     }
     for find in data.finds.iter_mut().filter(|f| f.id.is_empty()) {
         find.id = new_id(&format!("{} {}", find.place, find.title), &mut taken);
+    }
+    let mut taken = HashSet::new();
+    for todo in &mut data.todos {
+        if todo.id.trim().is_empty() || !taken.insert(todo.id.clone()) {
+            todo.id.clear();
+        }
+    }
+    for todo in data.todos.iter_mut().filter(|t| t.id.is_empty()) {
+        todo.id = new_id(&todo.text, &mut taken);
     }
 }
 
@@ -462,5 +609,36 @@ mod tests {
         fs::remove_file(&path).unwrap();
         fs::remove_file(path.with_extension("json.lock")).unwrap();
         assert_eq!(after, "{ \"home\": ");
+    }
+
+    #[test]
+    fn a_sent_find_lands_on_the_map_once() {
+        let mut data: Data = serde_json::from_str(include_str!("../assets/sample.json")).unwrap();
+        let (id, shots) = (data.finds[0].id.clone(), data.shots.len());
+        let today = "2026-01-10".parse().unwrap();
+        assert_eq!(sent(&mut data, &id, today).unwrap(), "2026-01-24");
+        assert!(sent(&mut data, &id, today).is_err());
+        assert_eq!(data.shots.len(), shots + 1);
+        assert!(data.finds[0].status == FindStatus::Applied);
+        assert!(data.shots[shots].id.is_some() && data.shots[shots].lat.is_some());
+    }
+
+    #[test]
+    fn only_plain_addresses_count() {
+        assert_eq!(
+            address(" grad.info@cs.example.edu "),
+            Some("grad.info@cs.example.edu")
+        );
+        for bad in [
+            "",
+            "a@b",
+            "a@b..c",
+            "a@b.c?bcc=x@y.z",
+            "a@b.c,d@e.f",
+            "a b@c.d",
+            "a@b@c.d",
+        ] {
+            assert_eq!(address(bad), None, "{bad}");
+        }
     }
 }

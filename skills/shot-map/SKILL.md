@@ -1,6 +1,6 @@
 ---
 name: shot-map
-description: Keep a map of every email and application sent abroad, with arcs from home to each city, statuses and follow-up dates, plus the projects they mention, opportunities still to apply to and the steps to the goal country, in one private file and a small desktop app. Use this whenever the user says "show me the map", "open my dashboard", "where have I sent emails", "who hasn't answered", "add this to the map", "they replied, update it", "save this internship for later", "what steps are left", or right after an email or application has really gone out and they already keep a map. Not for writing emails (email-wave) or choosing where to apply (worth-it).
+description: Keep a map of every email and application sent abroad, with arcs from home to each city, statuses and follow-up dates, plus the projects they mention, opportunities still to apply to, a to-do list and the steps to the goal country, in one private file and a small desktop app. Use this whenever the user says "show me the map", "open my dashboard", "where have I sent emails", "who hasn't answered", "add this to the map", "they replied, update it", "save this internship for later", "what steps are left", "add a to-do", "what do I have to do", or right after an email or application has really gone out and they already keep a map. Not for writing emails (email-wave) or choosing where to apply (worth-it).
 ---
 
 # Shot Map
@@ -79,18 +79,22 @@ Change it when a reply was read or the person tells you. Silence is not a no. A 
 The person can also click a status in the app, and it saves to the file. So **read the file again right before each edit**, change only what you came to change, and keep every other field, even ones you don't recognize. Check that it's still valid JSON after.
 
 ## 5. Finds: not sent yet
-A find is an opportunity worth a look: a job, an internship, a scholarship or a program. It lives in `finds`, not in `shots`.
+A find is an opportunity worth a look: a job, an internship, a scholarship, a program or a degree. It lives in `finds`, not in `shots`.
 
 | Field | Needed | What goes in it |
 |---|---|---|
 | `title`, `place` | yes | The posting's title and who it's from |
-| `kind` | yes | `job`, `internship`, `scholarship` or `program` |
+| `kind` | yes | `job`, `internship`, `scholarship`, `program`, `bachelors`, `masters`, `phd` or `transfer` |
 | `country` | yes | A two-letter code like `US`, or `any` |
 | `url` | yes | The `https://` link to the posting itself. Each link only once |
 | `checked` | yes | The date you last opened it, `YYYY-MM-DD` |
 | `status` | yes | `new`, `saved`, `skipped` or `applied` |
 | `deadline`, `pay`, `visa` | | Only what the posting says. If it says nothing about visas, don't fill it in |
 | `city`, `lat`, `lon`, `fit`, `note` | | `fit` goes from 1 to 5 |
+| `apply` | | The `https://` page with the application form, one you opened |
+| `email`, `subject`, `draft` | | An address from their own page, and the email ready to read |
+
+**Make it sendable.** With `apply`, the app shows an **Apply** button. With `email` and `draft`, it shows the email, lets the person change it and opens it in Gmail or their mail app. **I sent it** then puts it on the map with a follow-up in 14 days, so don't add that shot again.
 
 - Open the posting before you save it. Never save one from memory.
 - Don't want it? `skipped`, not deleted, so nobody adds it again.
@@ -104,7 +108,24 @@ A find is an opportunity worth a look: a job, an internship, a scholarship or a 
 
 It's a short guide, not legal advice, and rules change. Open the step's official source before anyone pays or signs something. For real detail use `ways-to-stay`.
 
-## 7. Open the app
+## 7. To-dos
+`todos` holds what only the person can do: a form, a letter to ask for, a draft to write.
+
+```json
+{ "text": "Ask a teacher for a letter", "due": "2026-01-12", "note": "Bring the one-page summary", "minutes": 30,
+  "link": "https://example.com/letters", "steps": [{ "text": "Write the summary", "done": true }, { "text": "Send the message" }] }
+```
+
+Only `text` is needed. `done` is the day it was finished, and it's left out while it's open. The app has a tab to add them and tick them off. With the tools: `list_todos`, `add_todo`, `update_todo`, `remove_todo`.
+
+- Keep each one small enough for one sitting, and start it with a verb. Give a big one three to five `steps`, the first so small it's easy to start.
+- `minutes` is an honest guess and `link` is a page you really opened. Don't invent requirements in a step: say "check" when you don't know.
+- `tick_step` marks one step done. Changing `steps` replaces the list, and steps with the same text stay ticked.
+- An email's next date goes in the shot's `follow_up`, not here.
+- Mark one done only when the person says so or you saw the proof.
+- Don't pile them up. A long list of late things makes a hard week harder: offer to move dates or drop some.
+
+## 8. Open the app
 It needs [Rust](https://rustup.rs). From the repo:
 
 ```bash
@@ -119,11 +140,13 @@ If this skill is linked into `~/.claude/skills`, find the app with `cd -P ~/.cla
 
 The first run takes a few minutes to build. After that it reloads by itself when the file changes, so leave it open. With no file yet, it shows sample data: tell them those shots aren't theirs.
 
+**DIG:** under Scout, the person types what they want and Claude opens in the terminal with the `dig` skill. The **Degrees** list there ships with the app, in `app/assets/degrees.json`. Its dates and prices get old: open the page again before using one.
+
 **Ask Claude:** the app has a button that opens a Claude Code session in the terminal with a question about one shot or the whole map: check for a reply, draft a follow-up, prepare for a call, what's next. If a session starts that way, find the shot first, then help. Never send anything without a yes.
 
 No Rust, or they don't want it? The file works alone. Answer "who hasn't answered?" with a short table, due follow-ups first.
 
-## 8. Connect the tools
+## 9. Connect the tools
 Once, from the repo:
 
 ```bash
@@ -136,10 +159,10 @@ The path has to be absolute, and `$PWD` takes care of that. New sessions will ha
 
 The server runs on their computer, with no network. It can't send email.
 
-## 9. Keep it private
+## 10. Keep it private
 The file says where someone is trying to go and who they wrote to.
 - Keep it outside any public repo, this one included.
-- No passwords, ID or passport numbers, bank details or message bodies.
+- No passwords, ID or passport numbers, bank details or message bodies. A find's own `draft` is the one exception, so keep private things out of it.
 - Home is a city, never a street address.
 - `undo_last_change` keeps one copy of the last state next to the file (`shots.json.undo`), so something you just removed is still in there.
 - Before sharing a screenshot, look at what it shows. Use `--sample` for public ones.

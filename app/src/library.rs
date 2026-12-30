@@ -1,5 +1,6 @@
 //! What ships with the app: the steps for each country, and where to look for opportunities.
 
+use crate::data::FindKind;
 use serde::{Deserialize, Serialize};
 use std::sync::LazyLock;
 
@@ -66,6 +67,48 @@ pub struct Source {
     pub checked: String,
 }
 
+/// A degree somebody from abroad can apply to, as its official page described it that day.
+#[derive(Clone, Serialize, Deserialize)]
+pub struct Degree {
+    pub name: String,
+    #[serde(default)]
+    pub unit: String,
+    /// Like "NY".
+    #[serde(default)]
+    pub state: String,
+    pub level: FindKind,
+    /// Who can apply.
+    #[serde(default)]
+    pub who: String,
+    #[serde(default)]
+    pub money: String,
+    #[serde(default)]
+    pub length: String,
+    #[serde(default)]
+    pub deadline: String,
+    #[serde(default)]
+    pub tests: String,
+    #[serde(default)]
+    pub fee: String,
+    #[serde(default)]
+    pub catch: String,
+    /// The office's address, never one person's.
+    #[serde(default)]
+    pub email: String,
+    #[serde(default)]
+    pub apply: String,
+    pub source: String,
+    pub checked: String,
+}
+
+static DEGREES: LazyLock<Vec<Degree>> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("../assets/degrees.json")).expect("degrees.json is valid")
+});
+
+pub fn degrees() -> &'static [Degree] {
+    &DEGREES
+}
+
 static PATHWAYS: LazyLock<Pathways> = LazyLock::new(|| {
     serde_json::from_str(include_str!("../assets/pathways.json")).expect("pathways.json is valid")
 });
@@ -121,5 +164,20 @@ mod tests {
             assert!(seen.insert(&step.id), "two steps have the id {}", step.id);
         }
         assert!(sources().iter().all(|s| s.url.starts_with("https://")));
+        for degree in degrees() {
+            let (name, page) = (&degree.name, &degree.source);
+            assert!(page.starts_with("https://"), "{name}: {page}");
+            let page = &degree.apply;
+            assert!(page.is_empty() || page.starts_with("https://"), "{name}");
+            let email = &degree.email;
+            assert!(
+                email.is_empty() || crate::data::address(email).is_some(),
+                "{name}: {email}"
+            );
+            assert!(
+                degree.checked.parse::<chrono::NaiveDate>().is_ok(),
+                "{name}"
+            );
+        }
     }
 }

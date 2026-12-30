@@ -29,9 +29,9 @@
       "lat": 43.65,
       "lon": -79.38,
       "to": "admissions@example.edu",
-      "sent": "2026-01-05",
+      "sent": "2026-12-24",
       "status": "auto",
-      "follow_up": "2026-01-19",
+      "follow_up": "2027-01-07",
       "note": "Sample data. Closed until Monday"
     },
     {
@@ -41,7 +41,7 @@
       "lat": 52.52,
       "lon": 13.4,
       "to": "jobs@example.com",
-      "sent": "2026-01-06",
+      "sent": "2026-12-25",
       "status": "replied",
       "note": "Sample data. They want a call",
       "projects": [
@@ -55,9 +55,9 @@
       "lat": 45.5,
       "lon": -73.57,
       "to": "hello@example.com",
-      "sent": "2026-01-07",
+      "sent": "2026-12-26",
       "status": "sent",
-      "follow_up": "2026-01-20",
+      "follow_up": "2027-01-08",
       "projects": [
         "Bus Buddy",
         "Tiny Chess"
@@ -70,7 +70,7 @@
       "lat": 47.38,
       "lon": 8.54,
       "to": "lab@example.org",
-      "sent": "2026-01-08",
+      "sent": "2026-12-27",
       "status": "todo",
       "note": "Sample data. They want the question in their portal"
     },
@@ -79,9 +79,9 @@
       "what": "Remote student job",
       "city": "Remote",
       "to": "team@example.com",
-      "sent": "2026-01-09",
+      "sent": "2026-12-28",
       "status": "sent",
-      "follow_up": "2026-01-23",
+      "follow_up": "2027-01-11",
       "projects": [
         "Bus Buddy"
       ]
@@ -98,13 +98,14 @@
       "lat": 42.36,
       "lon": -71.06,
       "url": "https://example.com/robot-gardener",
-      "deadline": "2026-02-15",
+      "deadline": "2027-02-15",
       "pay": "Made up: 100 moon coins a day",
       "visa": "Made up: says it helps with visas",
       "fit": 4,
-      "checked": "2026-01-09",
+      "checked": "2026-12-29",
       "status": "saved",
-      "note": "Sample data. Not a real job"
+      "note": "Sample data. Not a real job",
+      "apply": "https://example.com/robot-gardener/apply"
     },
     {
       "id": "sample-cloud-internship",
@@ -116,13 +117,16 @@
       "lat": 41.88,
       "lon": -87.63,
       "url": "https://example.com/cloud-painting",
-      "deadline": "2026-01-30",
+      "deadline": "2027-01-30",
       "pay": "Made up: paid in sunsets",
       "visa": "Made up: not mentioned",
       "fit": 5,
-      "checked": "2026-01-09",
+      "checked": "2026-12-29",
       "status": "new",
-      "note": "Sample data. Not a real internship"
+      "note": "Sample data. Not a real internship",
+      "email": "studio@example.com",
+      "subject": "Cloud painting internship, from Lisbon",
+      "draft": "Hi!\n\nI'm a student in Lisbon and I paint clouds with code. My latest one rains when you click it: https://example.com/tiny-cloud\n\nIs the internship open to students from abroad? I'd love to help this summer.\n\nThank you!\nSam"
     },
     {
       "id": "sample-dream-scholarship",
@@ -131,10 +135,10 @@
       "kind": "scholarship",
       "country": "any",
       "url": "https://example.org/big-dreamer",
-      "deadline": "2026-03-01",
+      "deadline": "2027-03-01",
       "pay": "Made up: covers the rocket and lunch",
       "fit": 3,
-      "checked": "2026-01-08",
+      "checked": "2026-12-29",
       "status": "new",
       "note": "Sample data. Not a real scholarship"
     },
@@ -146,9 +150,41 @@
       "country": "any",
       "url": "https://example.org/moon-school",
       "fit": 2,
-      "checked": "2026-01-08",
+      "checked": "2026-12-29",
       "status": "skipped",
       "note": "Sample data. Not a real program"
+    }
+  ],
+  "todos": [
+    {
+      "id": "sample-letter",
+      "text": "Ask a teacher for a letter",
+      "due": "2026-12-31",
+      "note": "Sample data. Bring them a one-page summary",
+      "minutes": 30,
+      "link": "https://example.com/letters",
+      "steps": [
+        {
+          "text": "Pick a teacher who can tell a story about you",
+          "done": true
+        },
+        {
+          "text": "Write the one-page summary"
+        },
+        {
+          "text": "Send the message, with the deadline in it"
+        }
+      ]
+    },
+    {
+      "id": "sample-essay",
+      "text": "Write a messy first draft",
+      "note": "Ten minutes, no fixing"
+    },
+    {
+      "id": "sample-passport",
+      "text": "Check when the passport expires",
+      "done": "2026-12-27"
     }
   ]
 }

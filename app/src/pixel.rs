@@ -213,6 +213,30 @@ pub fn choice<T: Copy + PartialEq>(ui: &mut Ui, now: T, options: &[(T, String)])
     picked
 }
 
+/// A square to tick off.
+pub fn check_box(ui: &Ui, place: Rect, id: Id, label: &str, fill: Color32, done: bool) -> Response {
+    let place = Rect::from_min_size(snap(ui, place.min), place.size());
+    let response = ui.interact(place, id, Sense::click());
+    let enabled = ui.is_enabled();
+    response.widget_info(|| WidgetInfo::selected(Role::CheckBox, enabled, done, label));
+    let mut fill = fill;
+    if response.hovered() || response.has_focus() {
+        fill = fill.lerp_to_gamma(theme::TEXT, 0.25);
+    }
+    let light = fill.lerp_to_gamma(theme::TEXT, 0.4);
+    let mut squares = Squares::new(unit(ui, 2.0));
+    let u = squares.unit;
+    squares.frame(place, fill, light, fill.lerp_to_gamma(theme::INK, 0.4));
+    if done {
+        let from = snap(ui, place.center() - vec2(3.5, 3.5) * u);
+        squares.sprite(from, &CHECK, |c| (c == 'x').then_some(theme::INK));
+    } else {
+        squares.rect(place.shrink(u * 4.0), theme::INK.gamma_multiply(0.45));
+    }
+    squares.paint(ui.painter());
+    response.on_hover_cursor(CursorIcon::PointingHand)
+}
+
 pub const HOUSE: [&str; 11] = [
     ".....k.....",
     "....krk....",

@@ -7,6 +7,7 @@ use crate::{
     pixel::{self, Look, PLAIN, Squares, WARM},
     scout::Scout,
     theme,
+    todo::Todos,
 };
 use chrono::{Datelike, NaiveDate};
 use eframe::egui::{
@@ -14,7 +15,7 @@ use eframe::egui::{
     Sense, Stroke, Ui, pos2, vec2,
 };
 use shot_map::{
-    data::{self, Data, FindKind, FindStatus, Shot, Status},
+    data::{self, Data, FindKind, FindStatus, Shot, Status, Todo, TodoStep},
     library,
 };
 use std::{
@@ -65,6 +66,7 @@ pub struct App {
     view: View,
     scout: Scout,
     pathway: Pathway,
+    todos: Todos,
     show_finds: bool,
     spots: Vec<Spot>,
     selected: Option<usize>,
@@ -82,6 +84,7 @@ pub struct App {
 #[derive(Clone, Copy, PartialEq)]
 pub enum View {
     Map,
+    Todo,
     Scout,
     Pathway,
 }
@@ -90,6 +93,7 @@ impl View {
     pub fn named(name: &str) -> Option<View> {
         match name {
             "map" => Some(View::Map),
+            "todo" => Some(View::Todo),
             "scout" => Some(View::Scout),
             "pathway" => Some(View::Pathway),
             _ => None,
@@ -115,7 +119,24 @@ pub enum Act {
     Goal(String),
     Step(String, bool),
     Find(String, FindStatus),
-    Scout(Option<FindKind>),
+    AddTodo(String, Option<String>),
+    DoTodo(String, bool),
+    DropTodo(String),
+    /// The to-do, the step's place and text, and whether it is done.
+    TodoStep(String, usize, String, bool),
+    AddStep(String, String),
+    Dig(String, Option<FindKind>),
+    /// Saves a degree that came with the app as a find.
+    Keep(usize),
+    /// Asks Claude to write the email of a find.
+    Write(String),
+    /// A find's id, and its subject and email as the person left them.
+    Draft(String, String, String),
+    /// The person really sent this find.
+    Sent(String),
+    /// Opens a new email in the mail app.
+    Mail(String),
+    Copy(String),
     Select(usize),
     Set(usize, Status),
     Status(Status),
@@ -171,7 +192,7 @@ fn next_up(shots: &[Shot]) -> Vec<(usize, Option<NaiveDate>)> {
     out
 }
 
-fn due(date: NaiveDate, today: NaiveDate) -> (String, Color32) {
+pub fn due(date: NaiveDate, today: NaiveDate) -> (String, Color32) {
     match (date - today).num_days() {
         ..=-1 => (format!("Overdue, {}", show_day(date, today)), theme::PINK),
         0 => ("Today".into(), theme::TEXT),
@@ -207,6 +228,7 @@ impl App {
             view,
             scout: Scout::default(),
             pathway: Pathway::default(),
+            todos: Todos::default(),
             show_finds: true,
             spots: vec![],
             selected: None,
@@ -449,6 +471,15 @@ impl App {
         });
     }
 
+    fn do_todo(&mut self, id: &str, done: bool) {
+        let today = chrono::Local::now().date_naive().to_string();
+        self.edit(|data| {
+            let found = data.todos.iter_mut().find(|t| t.id == id);
+            found.ok_or("That to-do is no longer in the file.")?.done = done.then_some(today);
+            Ok(())
+        });
+    }
+
     fn ask(&mut self, ctx: &egui::Context, ask: Ask, shot: Option<usize>) {
         let (Some(data), Some(path)) = (&self.data, &self.source.path) else {
             return;
@@ -457,7 +488,7 @@ impl App {
         self.start_claude(ctx, &claude::prompt(ask, shot, path));
     }
 
-    fn start_scout(&mut self, ctx: &egui::Context, want: Option<FindKind>) {
+    fn start_dig(&mut self, ctx: &egui::Context, wish: &str, want: Option<FindKind>) {
         let (Some(data), Some(path)) = (&self.data, &self.source.path) else {
             return;
         };
@@ -468,7 +499,7 @@ impl App {
         let places = crate::scout::places(want, code);
         self.start_claude(
             ctx,
-            &claude::scout_prompt(want, name.as_deref(), &places, path),
+            &claude::dig_prompt(wish, want, name.as_deref(), &places, path),
         );
     }
 
@@ -513,7 +544,69 @@ impl App {
             }
             Act::Step(id, done) => self.set_step(id, done),
             Act::Find(id, status) => self.set_find(&id, status),
-            Act::Scout(want) => self.start_scout(ctx, want),
+            Act::AddTodo(text, due) => self.edit(|data| {
+                data.todos.push(Todo::new(text, due));
+                data::fill_ids(data);
+                Ok(())
+            }),
+            Act::DoTodo(id, done) => self.do_todo(&id, done),
+            Act::DropTodo(id) => self.edit(|data| {
+                data.todos.retain(|t| t.id != id);
+                Ok(())
+            }),
+            Act::TodoStep(id, n, text, done) => self.edit(|data| {
+                let todo = data.todos.iter_mut().find(|t| t.id == id);
+                // The list may have changed since it was drawn.
+                let step = todo.and_then(|t| t.steps.get_mut(n));
+                let step = step.filter(|s| s.text == text);
+                step.ok_or("That step is no longer in the file.")?.done = done;
+                Ok(())
+            }),
+            Act::AddStep(id, text) => self.edit(|data| {
+                let todo = data.todos.iter_mut().find(|t| t.id == id);
+                let todo = todo.ok_or("That to-do is no longer in the file.")?;
+                todo.steps.push(TodoStep::new(text));
+                Ok(())
+            }),
+            Act::Dig(wish, want) => self.start_dig(ctx, &wish, want),
+            Act::Keep(n) => {
+                if let Some(degree) = library::degrees().get(n) {
+                    self.edit(|data| {
+                        data.finds.push(crate::scout::to_find(degree));
+                        data::fill_ids(data);
+                        Ok(())
+                    });
+                }
+            }
+            Act::Write(id) => {
+                let find = self.data.iter().flat_map(|d| &d.finds);
+                let find = find.into_iter().find(|f| f.id == id);
+                if let (Some(find), Some(path)) = (find, &self.source.path) {
+                    let prompt = claude::draft_prompt(&id, &find.place, path);
+                    self.start_claude(ctx, &prompt);
+                }
+            }
+            Act::Draft(id, subject, draft) => self.edit(|data| {
+                let found = data.finds.iter_mut().find(|f| f.id == id);
+                let find = found.ok_or("That find is no longer in the file.")?;
+                find.subject = Some(subject).filter(|t| !t.trim().is_empty());
+                find.draft = Some(draft).filter(|t| !t.trim().is_empty());
+                Ok(())
+            }),
+            Act::Sent(id) => {
+                let today = chrono::Local::now().date_naive();
+                self.edit(|data| data::sent(data, &id, today).map(drop));
+                if self.message.is_none() {
+                    let text = "It's on your map, with a follow-up date in 14 days.";
+                    self.message = Some((text.into(), None));
+                }
+            }
+            Act::Mail(link) => {
+                if let Err(why) = claude::open_mail(&link) {
+                    self.message = Some((why, None));
+                }
+            }
+            Act::Copy(text) => ctx.copy_text(text),
             Act::Select(shot) => self.select(shot),
             Act::Set(shot, status) => self.save_status(shot, status),
             Act::Status(status) => {
@@ -577,6 +670,7 @@ impl App {
                 self.scout
                     .show(ui, area, self.data.as_ref(), can_ask, &mut acts);
             }
+            View::Todo => self.todos.show(ui, area, self.data.as_ref(), &mut acts),
             View::Pathway => self.pathway.show(ui, area, self.data.as_ref(), &mut acts),
         }
         if self.view == View::Map {
@@ -604,8 +698,14 @@ impl App {
             egui::UiBuilder::new().id_salt("tabs").max_rect(inside),
             |ui| {
                 ui.horizontal(|ui| {
+                    let todos = self.data.as_ref().map_or(&[][..], |d| &d.todos);
+                    let todo = match todos.iter().filter(|t| t.done.is_none()).count() {
+                        0 => "To do".to_owned(),
+                        n => format!("To do ({n})"),
+                    };
                     let tabs = [
                         (View::Map, "Map"),
+                        (View::Todo, &todo),
                         (View::Scout, "Scout"),
                         (View::Pathway, "Pathway"),
                     ];
@@ -970,8 +1070,16 @@ impl App {
                 .unwrap_or(0);
             self.map.zoom_to(self.cities[at].at, zoom);
         }
+        if let Some(tab) = &stage.tab {
+            self.scout.show_tab(tab);
+            let mut finds = self.data.iter().flat_map(|d| &d.finds);
+            if let Some(find) = finds.find(|f| tab == "email" && f.draft.is_some()) {
+                self.scout.read(find);
+            }
+        }
         if stage.places {
-            self.scout.show_places();
+            self.scout.show_tab("places");
+            self.todos.open_done();
         }
         self.point = stage.point.map(Pos2::from);
         if stage.ask {
@@ -983,6 +1091,7 @@ impl App {
 #[cfg(debug_assertions)]
 #[derive(Default)]
 pub struct Stage {
+    pub tab: Option<String>,
     pub row: Option<usize>,
     pub city: Option<usize>,
     pub zoom: Option<f32>,

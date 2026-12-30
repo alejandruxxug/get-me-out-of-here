@@ -48,6 +48,7 @@ Use `references/plan-template.md`. Ask where to keep it (a notes vault works wel
 | They need | Skill |
 |---|---|
 | Programs, internships, scholarships | `window-finder` |
+| Keep searching until there's something to send | `dig` |
 | Changing university, financial aid | `transfer-and-aid` |
 | Visas, and what happens after | `ways-to-stay` |
 | The full price in their currency | `real-cost` |

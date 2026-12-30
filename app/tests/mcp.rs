@@ -301,6 +301,47 @@ fn every_tool_from_an_empty_folder() {
     );
     c.ok("remove_shot", json!({"shot": "Example Games"}));
 
+    // To-dos.
+    let id = "write-to-the-lab";
+    let write = json!({"text": "Write to the lab", "due": "2026-03-01"});
+    assert_eq!(c.ok("add_todo", write.clone())["todo"]["id"], id);
+    assert!(c.refused("add_todo", write).contains("already on the list"));
+    c.ok("add_todo", json!({"text": "Pack", "due": "2026-02-01"}));
+    let listed = c.ok("list_todos", json!({}));
+    assert_eq!(listed["todos"][0]["id"], "pack");
+    assert_eq!(c.ok("summary", json!({}))["todos"][1]["id"], id);
+    assert!(
+        c.refused("update_todo", json!({"todo": id}))
+            .contains("at least one")
+    );
+    let change = json!({"todo": "write to the LAB", "due": null, "done": true});
+    let changed = c.ok("update_todo", change);
+    assert!(changed["todo"]["due"].is_null() && changed["todo"]["done"].is_string());
+    assert_eq!(c.ok("list_todos", json!({}))["open"], 1);
+    let all = c.ok("list_todos", json!({"done": true}));
+    assert_eq!(all["todos"].as_array().unwrap().len(), 2);
+    c.ok("update_todo", json!({"todo": id, "done": false}));
+    let more = json!({"todo": id, "steps": ["Find the address", "Send it"], "minutes": 20,
+        "link": "https://example.com/lab", "tick_step": 2});
+    c.ok("update_todo", more);
+    let fewer = json!({"todo": id, "steps": ["Send it", "Wait"], "minutes": null});
+    let todo = c.ok("update_todo", fewer)["todo"].clone();
+    assert_eq!(
+        todo["steps"],
+        json!([{"text": "Send it", "done": true}, {"text": "Wait", "done": false}])
+    );
+    assert!(todo["minutes"].is_null() && todo["link"] == "https://example.com/lab");
+    let wrong = c.refused("update_todo", json!({"todo": id, "tick_step": 3}));
+    assert!(wrong.contains("no step 3"));
+    let wrong = c.refused("update_todo", json!({"todo": id, "link": "javascript:1"}));
+    assert!(wrong.contains("http"));
+    c.ok("remove_todo", json!({"todo": id}));
+    c.ok("remove_todo", json!({"todo": "Pack"}));
+    assert!(
+        c.refused("remove_todo", json!({"todo": "Pack"}))
+            .contains("list_todos")
+    );
+
     // Finds.
     let post = json!({"title": "Summer Intern", "place": "Example Robotics", "kind": "internship",
         "country": "de", "url": "https://example.com/jobs/1", "deadline": "2026-03-01", "fit": 4,
@@ -342,6 +383,15 @@ fn every_tool_from_an_empty_folder() {
         c.ok("summary", json!({}))["new_finds"][0]["id"],
         "example-fund-grant"
     );
+    let mail = json!({"find": find, "email": "jobs@example.com", "subject": "Hello", "draft": "Hi!\n\nBye"});
+    assert_eq!(c.ok("update_find", mail)["find"]["draft"], "Hi!\n\nBye");
+    for bad in [
+        json!({"find": find, "email": "a@b.c?bcc=d@e.f"}),
+        json!({"find": find, "apply": "javascript:alert(1)"}),
+        json!({"find": find, "subject": "a\nb"}),
+    ] {
+        c.refused("update_find", bad);
+    }
     let sent = json!({"find": find, "to": "jobs@example.com", "sent": "2026-01-10"});
     let made = c.ok("find_to_shot", sent.clone());
     assert_eq!(made["shot"]["id"], find);
@@ -397,7 +447,8 @@ fn every_tool_from_an_empty_folder() {
             {"id": find, "title": "Summer Intern", "place": "Example Robotics",
              "kind": "internship", "country": "DE", "city": "Berlin", "lat": 52.52, "lon": 13.4,
              "url": "https://example.com/jobs/1", "deadline": "2026-03-01", "fit": 4,
-             "checked": "2026-01-05", "status": "applied"},
+             "checked": "2026-01-05", "status": "applied", "email": "jobs@example.com",
+             "subject": "Hello", "draft": "Hi!\n\nBye"},
         ],
     });
     if done == json!([]) {

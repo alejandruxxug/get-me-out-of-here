@@ -2,13 +2,12 @@
 
 use crate::{
     app::{Act, quiet, show_checked, web_link},
-    pixel::{self, CHECK, Look, PLAIN, Squares, WARM},
+    pixel::{self, Look, PLAIN, Squares, WARM},
     scout::{card, wrapped},
     theme,
 };
 use eframe::egui::{
-    self, Align, Color32, CursorIcon, Layout, Rect, RichText, ScrollArea, Sense, Ui, UiBuilder,
-    pos2, vec2,
+    self, Align, Color32, Layout, Rect, RichText, ScrollArea, Sense, Ui, UiBuilder, pos2, vec2,
 };
 use shot_map::{
     data::Data,
@@ -361,14 +360,6 @@ fn stop(ui: &mut Ui, n: usize, step: &Step, state: State, last: bool, acts: &mut
 
     let place = Rect::from_min_size(pixel::snap(ui, top), vec2(BOX, BOX));
     let done = state == State::Done;
-    let response = ui.interact(
-        place,
-        ui.scope_id().with(("done", &step.id)),
-        Sense::click(),
-    );
-    response.widget_info(|| {
-        egui::WidgetInfo::selected(egui::Role::CheckBox, true, done, step.title.clone())
-    });
     let mut squares = Squares::new(pixel::unit(ui, 2.0));
     let u = squares.unit;
     if !last {
@@ -387,24 +378,14 @@ fn stop(ui: &mut Ui, n: usize, step: &Step, state: State, last: bool, acts: &mut
             y += u * 6.0;
         }
     }
-    let mut fill = match state {
+    squares.paint(ui.painter());
+    let fill = match state {
         State::Done => theme::MINT,
         State::Next => theme::WARM,
         State::Later => theme::RAISED,
     };
-    if response.hovered() || response.has_focus() {
-        fill = fill.lerp_to_gamma(theme::TEXT, 0.25);
-    }
-    let light = fill.lerp_to_gamma(theme::TEXT, 0.4);
-    squares.frame(place, fill, light, fill.lerp_to_gamma(theme::INK, 0.4));
-    if done {
-        let from = pixel::snap(ui, place.center() - vec2(3.5, 3.5) * u);
-        squares.sprite(from, &CHECK, |c| (c == 'x').then_some(theme::INK));
-    } else {
-        squares.rect(place.shrink(u * 4.0), theme::INK.gamma_multiply(0.45));
-    }
-    squares.paint(ui.painter());
-    if response.on_hover_cursor(CursorIcon::PointingHand).clicked() {
+    let id = ui.scope_id().with(("done", &step.id));
+    if pixel::check_box(ui, place, id, &step.title, fill, done).clicked() {
         acts.push(Act::Step(step.id.clone(), !done));
     }
     ui.advance_cursor_after_rect(Rect::from_min_max(top, pos2(content.right(), bottom)));
