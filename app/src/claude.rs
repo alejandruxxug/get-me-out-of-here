@@ -60,10 +60,12 @@ impl Ask {
 }
 
 pub enum Outcome {
+    #[cfg_attr(not(target_os = "macos"), expect(dead_code))]
     Opened,
     #[cfg_attr(target_os = "macos", expect(dead_code))]
     Copy(String),
     Missing,
+    #[cfg_attr(not(target_os = "macos"), expect(dead_code))]
     Failed(String),
 }
 
