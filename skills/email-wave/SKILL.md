@@ -27,13 +27,46 @@ Under about 180 words:
 
 Admit it when a requirement isn't met: "I understand I don't meet this today. Is there another way?" Ask for a path, don't beg.
 
+## The subject: make it impossible to skip
+Nobody reads the best email if the subject looks like all the others. Write five, then keep the one that only this person could send to only this reader.
+
+| Kind | Example |
+|---|---|
+| A number with a story | "The report took 6 hours. Now it takes 4 minutes." |
+| A question only they can answer | "Does your transfer waiver reach a student in Bogotá?" |
+| Their thing next to mine | "Your build plugin, my lizard and summer 2027" |
+| Something odd and true | "I made a drawing app in a language I helped build" |
+
+- **Short:** about 4 to 9 words, with the interesting part first. Phones cut off the end.
+- **Same promise inside:** the first lines must pay off the subject.
+- **Offices** sort mail by topic, so keep the program or the real question in it. Founders and small teams can get the playful one.
+- **If they ask for a subject format, use theirs.** That beats any hook.
+- **Never trick:** no fake "Re:" or "Fwd:", no invented urgency, no "quick question" with nothing else, no all caps.
+- Don't send the same subject to several places.
+
+Test: would they open it between forty others? If you could swap in another person's name and it still works, write another one.
+
 ## Writing to one person
 The same five steps work for anyone:
-1. **Homework:** read their page or posting, and follow their instructions if they give any
-2. **One real match** between their work and something the person did. If the sentence would fit someone else, rewrite it
+1. **Homework:** read their page or posting, look at two or three things they made, and follow their instructions if they give any
+2. **One real match** between their work and something the person did. If the sentence would fit someone else, rewrite it. See "Their work next to mine" below
 3. **One question** they can answer in a line
 4. **Proof attached,** and the hard part (visa, money, dates) said honestly
 5. **A side door:** someone closer to the person's level, asked for advice and not for favors
+
+### Their work next to mine
+An email that only talks about the sender sounds like every other one. Before writing, fill this in:
+
+| Their thing | What it does | My thing that's similar | What I'd love to learn or help with |
+|---|---|---|---|
+
+Then write it in that order: **their work, my similar work, why I want to join, how I can help, one question.** For a game studio, that means naming one of their games, the mechanic you both use, and a link to yours.
+
+- Name the exact project, never "your amazing work".
+- Compare the problem, not the size. "My games are still tiny" is fine, and honest.
+- Check who really made it. Studios build games for clients, and labs share papers.
+- Only say "I played it" or "I read it" if the person did. If not, ask them to spend ten minutes with it first, then use one detail they noticed.
+- If no real match exists, say what you want to learn, or pick another place.
 
 | Who | They're asking themselves | Read first |
 |---|---|---|
