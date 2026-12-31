@@ -22,6 +22,15 @@ The question isn't "is this university generous?" It's "is it generous to **inte
 
 **Many schools to check?** Dig and pan: parallel helpers on Sonnet search broad to specific, then you open the official page of every school you recommend. The full method is in `window-finder` (`references/dig-and-pan.md`).
 
+## Three things that move the ranking
+- **A place to live.** If they could stay with a friend or family, compare **tuition and fees alone**, then add their real rent, food and insurance. A school that looked too expensive with a dorm can become one of the cheapest. Check that the school allows living off campus from the first semester, and ask how long the offer lasts.
+- **The right deadline.** Pages often copy the first-year dates onto the transfer page. Look for the word "transfer" next to the date. Check the scholarship date and the honors date separately: they can be months earlier.
+- **The date that really matters is earlier.** Count back from the deadline: transcript, translation, outside grade evaluation, English test, then admission papers and a visa appointment. "June 1" can mean "start in January".
+
+**Pay once.** Before ordering a grade evaluation, look for one company that all their schools accept. Same for the English test.
+
+**Collect options, then choose.** Applying isn't a promise. But each one costs a fee and hours, and a deposit may not come back, so no deposit until every offer is compared.
+
 ## Double-check every no
 A "no" only counts after a second, deeper look:
 - Read the school's own transfer page **and** its aid page. They often disagree, and the transfer page is usually the specific one.

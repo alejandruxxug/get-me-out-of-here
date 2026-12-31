@@ -24,6 +24,10 @@ For each piece, note the lines to keep and one or two questions. When they say t
 ## 2. Steer
 - **One concrete detail replaces five sentences of explaining**, so it gets shorter and better
 - Cut lines anyone could write: "I'm passionate", "it made me stronger", "I want to have an impact"
+- Cut openings like "Ever since I was a child" and "I've always". Start in the scene
+- Don't open with a big feeling before we know why they feel it
+- "This experience taught me" goes, but the thinking stays: show what they did differently afterwards
+- A test for any sentence: could someone else have written it? If yes, what did they see, hear or do?
 - Balance: about a third what happened, the rest what they did with it and who they are now
 - A strong scene needs no comment after it
 - If they move from "he/she/they" to "I", it happens once and on purpose

@@ -40,6 +40,13 @@ Check these **before** describing how good a program is. One clear "no" ends it.
 - Government scholarships from the destination country and from their own
 - Programs that take applications a year ahead
 
+**Money from their own country** has its own traps:
+- **When can it be used?** Some loans only accept people who are already studying abroad, so they can't pay for getting there or count as proof of funds for the first visa
+- **Does it make them come back?** A scholarship with a return rule can clash with a plan to stay. Say it before praising the amount
+- **Two doors, two dates.** For government scholarships, the home country often chooses first and closes weeks earlier. Both applications may be required
+- **Exchange version.** Big full-degree scholarships sometimes also pay for one or two semesters. Look for "partial studies"
+- **How long ago must they have graduated, and how much work do they need?** This is usually in the PDF of terms, not on the web page
+
 ### 5. Report
 
 | Program | Can I apply? | What I'd still pay | Deadline | Source |

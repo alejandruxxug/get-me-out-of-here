@@ -27,6 +27,8 @@ Allowed for my country and situation? Visa or remote from here? Still open? One 
 
 Dream schools can break the score rule, a few at a time. Label them lottery tickets.
 
+**Compare it with today.** Before calling a job good, ask what they earn now and for how many hours, and turn both into pay per hour. A perfect match that pays less than their current job is not a 5. It may still be worth it for a reference from outside, a visa or a skill, so say which one.
+
 ## 3. Found a good one? Move now
 Don't leave a 4 or 5 sitting in a list. In the same session:
 1. **Is it alive?** Check the posting date and the company's own job page. If it's old, the first question is "is this still open?"

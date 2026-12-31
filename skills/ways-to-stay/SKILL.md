@@ -27,6 +27,12 @@ Getting in and staying are two separate questions. Answer both.
 | **H-1B** | Skilled jobs, normally needing a bachelor's degree or equivalent | Employer sponsors it. A lottery applies to most companies |
 | **Family** | Real relationships only | Never suggest a marriage for papers. It's fraud and it's dangerous |
 
+**The route many people plan: US degree → OPT → university job → H-1B → residence.** It's real, and each arrow has a catch to check that day:
+- **OPT** needs no lottery and no H-1B sponsor, but it has a limit on days without a job. The STEM extension needs an employer in E-Verify and a training plan
+- **Universities, nonprofits tied to them, and nonprofit or government research centers** are outside the H-1B lottery. They still have to sponsor, and moving to a normal company later usually means the lottery
+- **H-1B is not residence.** That's a separate process, with its own wait
+- A bachelor's and a master's can both lead to OPT, so compare the price of each one
+
 Other countries: find the study permit, the post-study work permit, and the route from work to residence.
 
 ## An old visa
